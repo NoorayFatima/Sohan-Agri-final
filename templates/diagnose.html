@@ -1,0 +1,1260 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   ALL STYLES SCOPED TO .sa-wrap
+   Never touches body/html/nav — safe for base template
+───────────────────────────────────────────── */
+
+/* Page shell */
+.sa-wrap {
+  background: #0e2318;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #1a1a14;
+  /* subtle noise texture via repeating-linear-gradient */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(42,122,75,0.18) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 4px
+    );
+}
+
+.sa-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 16px 80px;
+}
+
+/* ── TOKENS ── */
+.sa-wrap {
+  --green:         #2a7a4b;
+  --green-dark:    #1a5232;
+  --green-light:   #eaf5ee;
+  --green-mid:     #b8dfc8;
+  --green-glow:    rgba(42,122,75,0.22);
+
+  --amber:         #b86e00;
+  --amber-light:   #fdf3e3;
+  --amber-mid:     #f5d38a;
+
+  --red:           #b83228;
+  --red-light:     #fdecea;
+
+  --card:          #ffffff;
+  --card-raised:   #f6f3ee;
+  --card-sunken:   #ece8e0;
+  --border:        #ddd8ce;
+  --border-strong: #bfb9ad;
+
+  --text-h:        #161612;
+  --text-b:        #2a2a24;
+  --text-s:        #545048;
+  --text-m:        #857f74;
+
+  --radius:        16px;
+  --radius-sm:     10px;
+  --radius-pill:   100px;
+  --shadow:        0 2px 12px rgba(0,0,0,0.09), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.06);
+  --ease:          cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── UTILITY ── */
+.sa-wrap .hidden { display: none !important; }
+
+.sa-bi {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.sa-bi-en {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sa-bi-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 12px;
+  font-weight: 600;
+  direction: rtl;
+  line-height: 1.7;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.sa-note-bi {
+  text-align: center;
+  color: #f7e7a8;
+  margin: 12px auto 18px;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.sa-note-bi .en {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5d46f;
+}
+
+.sa-note-bi .ur {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 15px;
+  color: #fff0b8;
+  direction: rtl;
+  line-height: 1.9;
+}
+
+/* ── HEADER ── */
+.sa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sa-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sa-brand-mark {
+  width: 42px; height: 42px;
+  background: var(--green);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1), 0 4px 12px rgba(42,122,75,0.5);
+}
+
+.sa-brand-mark svg {
+  width: 22px; height: 22px;
+  fill: #fff;
+}
+
+.sa-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+  line-height: 1.1;
+}
+
+.sa-brand-name em {
+  color: #5dd48a;
+  font-style: normal;
+}
+
+.sa-brand-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.sa-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+}
+
+.sa-status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: background 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.sa-status-dot.ready {
+  background: #5dd48a;
+  box-shadow: 0 0 0 3px rgba(93,212,138,0.3);
+}
+
+.sa-status-dot.error { background: #f87171; }
+
+/* ── SCANNER CARD ── */
+.sa-scanner-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+  /* ring glow on the card */
+  outline: 1px solid rgba(93,212,138,0.08);
+  outline-offset: 2px;
+}
+
+.sa-card-head {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sa-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-m);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sa-step-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid var(--green-mid);
+}
+
+/* Mode toggle */
+.sa-mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--card-sunken);
+  padding: 4px;
+  border-radius: 9px;
+  margin: 12px 16px;
+}
+
+.sa-mode-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-m);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.sa-mode-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.sa-mode-btn.active {
+  background: var(--card);
+  color: var(--green-dark);
+  box-shadow: var(--shadow);
+}
+
+/* Viewfinder — compact 4:3 */
+.sa-viewfinder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 320px;
+  background: #111;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sa-viewfinder video,
+.sa-viewfinder img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
+/* Corner brackets */
+.vf-corner {
+  position: absolute;
+  width: 28px; height: 28px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sa-viewfinder.live .vf-corner { opacity: 1; }
+.vf-tl { top: 10px;    left: 10px; }
+.vf-tr { top: 10px;    right: 10px; transform: scaleX(-1); }
+.vf-bl { bottom: 10px; left: 10px;  transform: scaleY(-1); }
+.vf-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+.sa-processing-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 18, 12, 0.52);
+  backdrop-filter: blur(4px);
+  animation: fadeSlide 0.22s ease;
+}
+
+.sa-processing-card {
+  min-width: 250px;
+  max-width: 86%;
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(42,122,75,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.sa-processing-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 3px solid rgba(42,122,75,0.18);
+  border-top-color: var(--green);
+  border-right-color: #53bf7a;
+  animation: spin 0.75s linear infinite;
+}
+
+.sa-processing-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.sa-processing-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-s);
+  line-height: 1.65;
+}
+
+/* Scan line */
+.vf-scanline {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green) 50%, transparent);
+  box-shadow: 0 0 8px rgba(42,122,75,0.8);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sa-viewfinder.scanning .vf-scanline {
+  animation: scanLine 1.4s ease-in-out infinite;
+  opacity: 1;
+}
+
+@keyframes scanLine {
+  0%   { top: 1%;   opacity: 0;   }
+  6%   {            opacity: 1;   }
+  94%  {            opacity: 1;   }
+  100% { top: 99%;  opacity: 0;   }
+}
+
+/* Scanner actions row */
+.sa-scanner-actions {
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ── BUTTONS ── */
+.sa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.sa-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.sa-btn-primary {
+  background: var(--green);
+  color: #fff;
+  flex: 1;
+  box-shadow: 0 2px 8px rgba(42,122,75,0.3);
+}
+
+.sa-btn-primary:hover:not(:disabled) {
+  background: var(--green-dark);
+  box-shadow: 0 4px 16px rgba(42,122,75,0.45);
+  transform: translateY(-1px);
+}
+
+.sa-btn-primary:active { transform: translateY(0); }
+
+.sa-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sa-btn-ghost {
+  background: transparent;
+  color: var(--text-s);
+  border: 1.5px solid var(--border-strong);
+}
+
+.sa-btn-ghost:hover {
+  background: var(--card-raised);
+  color: var(--text-b);
+}
+
+/* Spinning icon inside analyze button */
+@keyframes btnSpin {
+  to { transform: rotate(360deg); }
+}
+
+.sa-btn .spin-icon {
+  animation: btnSpin 0.7s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+
+.sa-btn.loading .spin-icon  { display: block; }
+.sa-btn.loading .idle-icon  { display: none; }
+.sa-btn.loading .btn-label  { opacity: 0.85; }
+
+.sa-btn.loading {
+  box-shadow: 0 6px 18px rgba(42,122,75,0.28);
+}
+
+.sa-btn.loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.16) 45%, transparent 70%);
+  animation: btnSweep 1.15s linear infinite;
+}
+
+@keyframes btnSweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+/* ── STATE BOXES (placeholder / loader / error) ── */
+.sa-state-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.sa-state-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.sa-state-icon svg { width: 26px; height: 26px; }
+
+.sa-state-icon.leaf    { background: var(--green-light); }
+.sa-state-icon.leaf svg { stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sa-state-icon.loading { background: var(--green-light); }
+.sa-state-icon.alert   { background: var(--red-light); }
+.sa-state-icon.alert svg { stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.sa-state-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.sa-state-body {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-s);
+  max-width: 300px;
+  line-height: 1.65;
+}
+
+.sa-spinner {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--green-mid);
+  border-top-color: var(--green);
+  animation: spin 0.7s linear infinite;
+}
+
+.sa-loader-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sa-spinner-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+}
+
+.sa-spinner-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,122,75,0.14) 0%, rgba(42,122,75,0.04) 45%, transparent 72%);
+  animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.sa-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(42,122,75,0.18);
+  border-top-color: var(--green);
+  border-right-color: #49b36f;
+  animation: spin 0.75s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+
+.sa-loading-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 10px;
+}
+
+.sa-loading-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.28;
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+.sa-loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.sa-loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+.sa-mode-btn {
+  min-height: 64px;
+}
+
+.sa-btn {
+  min-height: 58px;
+}
+
+.sa-btn .btn-label.sa-bi,
+.sa-mode-btn .sa-bi {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sa-btn .btn-label.sa-bi .sa-bi-ur,
+.sa-mode-btn .sa-bi .sa-bi-ur {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .sa-mode-btn {
+    min-height: 60px;
+    padding: 8px 10px;
+  }
+
+  .sa-btn {
+    min-height: 54px;
+    padding: 10px 12px;
+  }
+
+  .sa-bi-en {
+    font-size: 12px;
+  }
+
+  .sa-bi-ur {
+    font-size: 10.5px;
+  }
+}
+
+#analysisLoader {
+  animation: fadeSlide 0.28s ease;
+}
+
+#analysisLoader .sa-state-title {
+  color: var(--green-dark);
+}
+
+#analysisLoader .sa-state-body {
+  color: var(--text-s);
+}
+
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: translateY(0); opacity: 0.28; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESULT CARD ── */
+.sa-diag-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  /* slide up on reveal */
+  animation: slideUp 0.4s var(--ease) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero banner */
+.sa-hero-banner {
+  background: linear-gradient(135deg, #e8f5ed 0%, #f8fbf9 100%);
+  border-bottom: 1px solid var(--green-mid);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .sa-hero-banner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+.sa-diag-thumb {
+  width: 96px; height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--green-mid);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.13);
+  flex-shrink: 0;
+}
+
+.sa-crop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--amber-light);
+  border: 1.5px solid var(--amber-mid);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.sa-crop-pill-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sa-disease-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-h);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.sa-disease-name.healthy { color: var(--green); }
+
+.sa-disease-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--green-dark);
+  direction: rtl;
+  line-height: 2.2;
+  margin-top: 4px;
+}
+
+/* Audio section */
+.sa-audio-section {
+  padding: 16px 20px;
+  background: var(--card-raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.sa-audio-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-m);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sa-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sa-wave {
+  flex: 1;
+  min-width: 60px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sa-wave-bar {
+  flex: 1;
+  background: var(--green-mid);
+  border-radius: 2px;
+  height: 4px;
+  transition: height 0.1s ease;
+}
+
+.sa-wave.playing .sa-wave-bar { background: var(--green); }
+
+.sa-audio-btns {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sa-abtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--card);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-b);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+  white-space: nowrap;
+}
+
+.sa-abtn svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.sa-abtn.play {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(42,122,75,0.28);
+}
+
+.sa-abtn.play:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.sa-abtn:hover:not(.play) { background: var(--card-sunken); }
+.sa-abtn.stop { color: var(--red); border-color: #e5b5b0; }
+.sa-abtn.stop:hover { background: var(--red-light); }
+
+/* Treatment section */
+.sa-treat-wrap {
+  padding: 20px;
+}
+
+.sa-treat-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-m);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sa-treat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .sa-treat-grid { grid-template-columns: 1fr; }
+}
+
+.sa-treat-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sa-treat-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.sa-treat-head {
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid transparent;
+}
+
+.sa-treat-head.prev {
+  background: var(--green-light);
+  border-bottom-color: var(--green-mid);
+}
+
+.sa-treat-head.cure {
+  background: var(--amber-light);
+  border-bottom-color: var(--amber-mid);
+}
+
+.sa-treat-hl {
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sa-treat-hl svg { width: 14px; height: 14px; }
+.sa-treat-hl.prev { color: var(--green-dark); }
+.sa-treat-hl.cure { color: var(--amber); }
+
+.sa-lang-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.07em;
+}
+
+.sa-lang-tag.en { background: rgba(42,122,75,0.1); color: var(--green-dark); }
+.sa-lang-tag.ur { background: rgba(184,110,0,0.1); color: var(--amber); }
+
+.sa-treat-body { padding: 14px; background: var(--card); }
+
+/* EN list */
+.sa-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sa-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-b);
+  line-height: 1.6;
+}
+
+.sa-list li .dot {
+  flex-shrink: 0;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  background: var(--green);
+}
+
+.sa-list.cure li .dot { background: var(--amber); }
+
+/* UR list */
+.sa-list-ur {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  direction: rtl;
+}
+
+.sa-list-ur li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #161612;
+  line-height: 2.1;
+  text-align: right;
+}
+
+.sa-list-ur li .dot {
+  flex-shrink: 0;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 15px;
+  background: var(--green);
+}
+
+.sa-list-ur.cure li .dot { background: var(--amber); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .sa-audio-btns { gap: 5px; }
+  .sa-abtn { padding: 9px 10px; font-size: 11px; }
+  .sa-disease-name { font-size: 21px; }
+  .sa-disease-ur { font-size: 18px; }
+  .sa-wave { display: none; }
+  .sa-hero-banner { padding: 16px; }
+  .sa-treat-wrap { padding: 16px; }
+}
+
+#errorBox {
+    background: linear-gradient(135deg, #fff4f2 0%, #fde8e6 100%);
+    border: 1px solid #efc4bf;
+    box-shadow: 0 10px 28px rgba(153, 27, 27, 0.08);
+    max-width: 600px;
+    margin: 20px auto;
+    animation: fadeSlide 0.4s ease;
+}
+
+#errorBox .sa-state-icon.alert {
+    background: #ffe1dc;
+    box-shadow: inset 0 0 0 1px rgba(184, 50, 40, 0.08);
+}
+
+#errorBox .sa-state-icon.alert svg {
+    stroke: #b83228;
+}
+
+#errorBox .sa-state-title {
+    color: #8f1f17;
+    font-weight: 800;
+}
+
+#errorBox .sa-state-body,
+#errorText {
+    color: #5f241f;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.75;
+    max-width: 460px;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+</style>
+
+<div class="sa-wrap">
+<div class="sa-page">
+
+  <!-- ── HEADER ── -->
+  <header class="sa-header">
+    <div class="sa-brand">
+      <div class="sa-brand-mark">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 8C8 10 5.9 16.17 3.82 19.04L5.71 20l1-2.3A4.49 4.49 0 008 17a6 6 0 005.5-3.5A6 6 0 0019 10c0-1.1-.19-2.16-.55-3.13L17 8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sa-brand-name">Sohan<em>-Agri</em></div>
+        <div class="sa-brand-sub">AI Field Diagnosis</div>
+      </div>
+    </div>
+    <div class="sa-status-pill">
+      <div class="sa-status-dot" id="statusDot"></div>
+      <span id="statusIndicator">Initializing...</span>
+    </div>
+  </header>
+
+  <div class="sa-note-bi">
+  <span class="en">⚠️ This system currently supports: Corn, Cotton, Mango, Potato</span>
+  <span class="ur">⚠️ یہ نظام فی الحال صرف مکئی، کپاس، آم اور آلو کو سپورٹ کرتا ہے</span>
+</div>
+
+  <!-- ── SCANNER CARD ── -->
+  <div class="sa-scanner-card">
+    <div class="sa-card-head">
+      <span class="sa-card-label">Leaf Scanner</span>
+      <span class="sa-step-tag">Step 1 of 2</span>
+    </div>
+
+    <!-- Mode toggle -->
+    <div class="sa-mode-toggle">
+      <button class="sa-mode-btn active" id="camToggle" onclick="showMode('camera')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+    <circle cx="12" cy="13" r="4"/>
+  </svg>
+  <span class="sa-bi">
+    <span class="sa-bi-en">Camera</span>
+    <span class="sa-bi-ur">کیمرا</span>
+  </span>
+</button>
+      <button class="sa-mode-btn" id="fileToggle" onclick="showMode('file')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/>
+    <line x1="12" y1="3" x2="12" y2="15"/>
+  </svg>
+  <span class="sa-bi">
+    <span class="sa-bi-en">Upload Photo</span>
+    <span class="sa-bi-ur">تصویر اپ لوڈ کریں</span>
+  </span>
+</button>
+    </div>
+
+    <!-- Viewfinder -->
+    <div class="sa-viewfinder live" id="viewfinder">
+      <div class="vf-corner vf-tl">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M2 14V4a2 2 0 012-2h10" stroke="#2a7a4b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="vf-corner vf-tr">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M2 14V4a2 2 0 012-2h10" stroke="#2a7a4b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="vf-corner vf-bl">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M2 14V4a2 2 0 012-2h10" stroke="#2a7a4b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="vf-corner vf-br">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M2 14V4a2 2 0 012-2h10" stroke="#2a7a4b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="vf-scanline"></div>
+      <div class="sa-processing-overlay hidden" id="processingOverlay">
+  <div class="sa-processing-card">
+    <div class="sa-processing-spinner"></div>
+    <div class="sa-processing-title">Analyzing / تجزیہ جاری ہے</div>
+    <div class="sa-processing-sub">Please wait a few seconds • براہِ کرم چند سیکنڈ انتظار کریں</div>
+  </div>
+</div>
+
+      <video id="webcam" autoplay playsinline muted></video>
+      <img id="frozenFrame" class="hidden" alt="Captured leaf">
+    </div>
+
+    <!-- Actions -->
+    <div class="sa-scanner-actions">
+      <!-- Capture -->
+      <button id="btnCapture" class="sa-btn sa-btn-primary" onclick="capturePhoto()">
+        <svg class="idle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.5"/>
+          <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+        </svg>
+        <span class="btn-label sa-bi">
+  <span class="sa-bi-en">Capture Photo</span>
+  <span class="sa-bi-ur">تصویر لیں</span>
+</span>
+      </button>
+
+      <!-- Analyze (with spinner) -->
+      <button id="btnAnalyze" class="sa-btn sa-btn-primary hidden" onclick="triggerInference()">
+        <!-- idle icon -->
+        <svg class="idle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <!-- spinning icon (shown while loading) -->
+        <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 12a9 9 0 11-6.219-8.56"/>
+        </svg>
+        <span class="btn-label sa-bi">
+  <span class="sa-bi-en">Run Diagnosis</span>
+  <span class="sa-bi-ur">تشخیص شروع کریں</span>
+</span>
+      </button>
+
+      <!-- Retake -->
+      <button id="btnRetake" class="sa-btn sa-btn-ghost hidden" onclick="resetInput()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+        </svg>
+        <span class="sa-bi">
+  <span class="sa-bi-en">Retake</span>
+  <span class="sa-bi-ur">دوبارہ لیں</span>
+</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── PLACEHOLDER ── -->
+  <div class="sa-state-box" id="placeholder">
+  <div class="sa-state-icon leaf">
+    <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.04L5.71 20l1-2.3A4.49 4.49 0 008 17a6 6 0 005.5-3.5A6 6 0 0019 10c0-1.1-.19-2.16-.55-3.13L17 8z"/></svg>
+  </div>
+  <div class="sa-state-title">Ready to Diagnose / تشخیص کے لیے تیار</div>
+  <p class="sa-state-body">
+    Point your camera at a leaf and tap Capture — or upload a photo from your gallery.<br>
+    کیمرہ پتے کی طرف کریں اور تصویر لیں — یا گیلری سے تصویر اپ لوڈ کریں۔
+  </p>
+</div>
+
+  <!-- ── LOADER ── -->
+  <!-- ── LOADER ── -->
+<div class="sa-state-box hidden" id="analysisLoader">
+  <div class="sa-loader-stack">
+    <div class="sa-spinner-wrap">
+      <div class="sa-spinner"></div>
+    </div>
+    <div class="sa-state-title">Analyzing Leaf... / پتے کا تجزیہ جاری ہے</div>
+    <div class="sa-loading-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="sa-state-body">
+      The AI is checking crop type and disease. Please wait a few seconds.<br>
+      نظام فصل کی قسم اور بیماری چیک کر رہا ہے۔ براہِ کرم چند سیکنڈ انتظار کریں۔
+    </p>
+  </div>
+</div>
+
+  <!-- ── ERROR ── -->
+  <div class="sa-state-box hidden" id="errorBox">
+    <div class="sa-state-icon alert">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div class="sa-state-title">Could Not Diagnose / تشخیص نہ ہو سکی</div>
+<p id="errorText" class="sa-state-body"></p>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="actualResults" class="hidden">
+    <div class="sa-diag-card" id="diagCard">
+
+      <!-- Hero -->
+      <div class="sa-hero-banner">
+        <img id="previewImage" class="sa-diag-thumb" alt="Analyzed leaf">
+        <div>
+          <div class="sa-crop-pill">
+            <span id="resCrop"></span>
+            &nbsp;&middot;&nbsp;
+            <span id="resCropUr" class="sa-crop-pill-ur"></span>
+          </div>
+          <div id="resDisease" class="sa-disease-name"></div>
+          <div id="resDiseaseUr" class="sa-disease-ur"></div>
+        </div>
+      </div>
+
+      <!-- Audio -->
+      <div class="sa-audio-section">
+        <div class="sa-audio-lbl">Urdu Voice Guide</div>
+        <div class="sa-audio-row">
+          <div class="sa-wave" id="audioWave">
+            <div class="sa-wave-bar"></div><div class="sa-wave-bar"></div>
+            <div class="sa-wave-bar"></div><div class="sa-wave-bar"></div>
+            <div class="sa-wave-bar"></div><div class="sa-wave-bar"></div>
+            <div class="sa-wave-bar"></div><div class="sa-wave-bar"></div>
+            <div class="sa-wave-bar"></div><div class="sa-wave-bar"></div>
+          </div>
+          <div class="sa-audio-btns">
+            <button class="sa-abtn play" onclick="speakIn()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              چلائیں / Play
+            </button>
+            <button class="sa-abtn" onclick="controlAudio('pause')">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              روکیں / Pause
+            </button>
+            <button class="sa-abtn" onclick="controlAudio('resume')">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              جاری / Resume
+            </button>
+            <button class="sa-abtn stop" onclick="controlAudio('stop')">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              بند کریں / Stop
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Treatment -->
+      <div class="sa-treat-wrap">
+        <div class="sa-treat-lbl">Step 2 — Treatment Guide</div>
+        <div id="treatmentGrid" class="sa-treat-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /sa-page -->
+</div><!-- /sa-wrap -->
+
+<!-- Hidden file input -->
+<input type="file" id="fileInput" class="hidden" accept="image/*" />
+
+<script src="https://unpkg.com/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/knowledge_base.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reference-bank-1.js') }}"></script>
+<script src="{{ url_for('static', filename='js/diagnose.js') }}"></script>
+
+{% endblock %}

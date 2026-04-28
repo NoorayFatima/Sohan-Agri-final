@@ -1,0 +1,342 @@
+{
+  "meta": {
+    "version": "1.0",
+    "region": "South Punjab, Pakistan",
+    "last_updated": "2025",
+    "sources": [
+      "AARI Faisalabad — Plant Pathology Research Institute Annual Reports",
+      "Pest Warning and Quality Control of Pesticides, Punjab Agriculture Department",
+      "FAO Pakistan — Crop Protection Bulletins",
+      "Pakistan Journal of Agricultural Sciences",
+      "Scientific Reports (Nature) — CLCuD epidemiology studies 2020–2024",
+      "CABI Crop Protection Compendium"
+    ],
+    "disclaimer": "This dataset is based on historical research and seasonal disease calendars from peer-reviewed studies conducted in South Punjab. It does not represent live outbreak data. Risk levels reflect historical probability during each season."
+  },
+  "crops": [
+    {
+      "id": "cotton",
+      "name_en": "Cotton",
+      "name_ur": "کپاس",
+      "icon": "🌿",
+      "sowing_months": [4, 5],
+      "harvest_months": [10, 11],
+      "regions": ["Multan", "Vehari", "Khanewal", "Muzaffargarh", "Lodhran", "Bahawalpur"],
+      "diseases": [
+        {
+          "id": "clcud",
+          "name_en": "Cotton Leaf Curl Virus Disease (CLCuD)",
+          "name_ur": "پتہ مڑنے کا وائرس",
+          "type": "Viral",
+          "vector": "Whitefly (Bemisia tabaci)",
+          "peak_months": [7, 8, 9],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "low",
+            "5": "low", "6": "moderate", "7": "high", "8": "high",
+            "9": "high", "10": "moderate", "11": "low", "12": "none"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Upward or downward leaf curling, thickening and darkening of veins, small leaf-like growths on leaf undersides, stunted plant growth",
+          "symptoms_ur": "پتوں کا اوپر یا نیچے مڑنا، رگوں کا موٹا اور سیاہ ہونا، پتوں کے پچھلے حصے پر ابھار، پودے کی بڑھوتری کا رکنا",
+          "advisory_en": "In South Punjab (Multan, Vehari, Muzaffargarh), Cotton Leaf Curl Virus Disease historically reaches its highest incidence during July–September, coinciding with peak whitefly populations. Research by the Pest Warning Department Punjab confirms this seasonal pattern across three consecutive growing seasons (2018–2020) in district Muzaffargarh. Control the whitefly vector with systemic insecticides (Imidacloprid, Acetamiprid). Remove and destroy infected plants immediately. Avoid late sowing — early planted cotton (April) shows lower CLCuD incidence.",
+          "advisory_ur": "جنوبی پنجاب میں جولائی تا ستمبر سفید مکھی کی تعداد سب سے زیادہ ہوتی ہے جس سے وائرس تیزی سے پھیلتا ہے۔ Imidacloprid یا Acetamiprid سے سفید مکھی کو کنٹرول کریں۔ متاثرہ پودے فوری نکال کر جلا دیں۔ اپریل میں جلد بوائی کریں تاکہ بیماری کم ہو۔",
+          "source": "Pest Warning and Quality Control of Pesticides Punjab; Scientific Reports 2024 (CLCuD epidemiology, Muzaffargarh 2018–2020); CABI Crop Protection Compendium",
+          "source_detail": "Spatial Survey of Cotton Insect Pests and CLCuV in district Muzaffargarh (2018–2020), Pest Warning Dept Punjab"
+        },
+        {
+          "id": "bacterial_blight",
+          "name_en": "Bacterial Blight (Angular Leaf Spot)",
+          "name_ur": "بیکٹیریائی جھلساؤ",
+          "type": "Bacterial",
+          "vector": "Rain splash, wind",
+          "peak_months": [6, 7, 8],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "none",
+            "5": "low", "6": "high", "7": "high", "8": "moderate",
+            "9": "low", "10": "none", "11": "none", "12": "none"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Angular water-soaked spots on leaves, boll rot, dark brown lesions on stems, premature boll shedding during humid conditions",
+          "symptoms_ur": "پتوں پر کونے دار دھبے، ٹینڈوں کا گلنا، نمی میں تنوں پر سیاہ دھبے",
+          "advisory_en": "Bacterial Blight is most severe in South Punjab during June–July when high temperatures combine with monsoon humidity. AARI Faisalabad research identifies this as the primary pre-harvest cotton disease in Multan, Vehari and Khanewal districts. Apply Copper Oxychloride (500g/100L water) at first disease sign. Use disease-free certified seed. Avoid overhead irrigation during humid spells.",
+          "advisory_ur": "جون تا جولائی میں گرمی اور نمی کے ملاپ سے بیماری شدید ہوتی ہے۔ Copper Oxychloride 500 گرام فی 100 لیٹر پانی سپرے کریں۔ تصدیق شدہ بیج استعمال کریں اور ضرورت سے زیادہ آبپاشی سے بچیں۔",
+          "source": "AARI Faisalabad — Plant Pathology Research Institute; Pakistan Journal of Agricultural Sciences",
+          "source_detail": "Evaluation and Standardization of Fungicides against Plant Diseases in Punjab-Pakistan, AARI Faisalabad 2001–2013"
+        },
+        {
+          "id": "fusarium_wilt",
+          "name_en": "Fusarium Wilt",
+          "name_ur": "مرجھاؤ بیماری",
+          "type": "Fungal",
+          "vector": "Soil-borne fungus",
+          "peak_months": [6, 7],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "low",
+            "5": "moderate", "6": "high", "7": "high", "8": "moderate",
+            "9": "low", "10": "none", "11": "none", "12": "none"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Yellowing and wilting of lower leaves first, brown discoloration inside the stem when cut, sudden plant collapse in patches",
+          "symptoms_ur": "پہلے نچلے پتوں کا پیلا اور مرجھانا، تنے کو کاٹنے پر اندر سے بھورا رنگ، کھیت میں جگہ جگہ پودوں کا اچانک گرنا",
+          "advisory_en": "Fusarium Wilt in cotton peaks during June–July in South Punjab when soil temperatures rise above 25°C. It is particularly problematic in continuously cultivated cotton fields. Apply Thiophanate-methyl (Topsin-M) as a root drench. Practice crop rotation — avoid planting cotton in the same field for more than two consecutive years.",
+          "advisory_ur": "جون تا جولائی میں مٹی کا درجہ حرارت 25 ڈگری سے اوپر جانے پر بیماری بڑھتی ہے۔ Topsin-M سے جڑ کو بھگوئیں۔ ایک ہی کھیت میں لگاتار دو سال سے زیادہ کپاس نہ لگائیں۔",
+          "source": "AARI Faisalabad — Cotton Research Institute Multan; FAO Pakistan",
+          "source_detail": "Cotton Research Institute Multan Annual Report; AARI Faisalabad Plant Pathology Division"
+        },
+        {
+          "id": "target_spot",
+          "name_en": "Target Spot (Corynespora)",
+          "name_ur": "نشانہ دار دھبے",
+          "type": "Fungal",
+          "vector": "Airborne spores",
+          "peak_months": [8, 9, 10],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "none",
+            "5": "none", "6": "low", "7": "moderate", "8": "high",
+            "9": "high", "10": "moderate", "11": "none", "12": "none"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Circular brown lesions with concentric rings (target-like pattern) on leaves, causing premature leaf drop and reduced photosynthesis",
+          "symptoms_ur": "پتوں پر گول بھورے دھبے جن میں دائرے بنے ہوتے ہیں، پتوں کا قبل از وقت گرنا",
+          "advisory_en": "Target Spot becomes active in South Punjab cotton during August–October, especially under high humidity post-monsoon. Spray Mancozeb (Dithane M-45) at 500g per acre every 7–10 days. Good canopy management and avoiding excessive nitrogen fertilizer reduces severity.",
+          "advisory_ur": "مون سون کے بعد اگست تا اکتوبر میں بیماری بڑھتی ہے۔ Dithane M-45 500 گرام فی ایکڑ ہر 7-10 دن میں چھڑکیں۔ زیادہ نائٹروجن کھاد سے پرہیز کریں۔",
+          "source": "AARI Faisalabad — Plant Pathology Research Institute",
+          "source_detail": "Annual Detail Report, Plant Pathology Research Institute, AARI Faisalabad"
+        }
+      ]
+    },
+    {
+      "id": "mango",
+      "name_en": "Mango",
+      "name_ur": "آم",
+      "icon": "🥭",
+      "sowing_months": [],
+      "harvest_months": [5, 6, 7, 8],
+      "regions": ["Multan", "Lodhran", "Muzaffargarh", "Bahawalpur"],
+      "diseases": [
+        {
+          "id": "anthracnose",
+          "name_en": "Anthracnose",
+          "name_ur": "اینٹھراکنوز",
+          "type": "Fungal",
+          "vector": "Colletotrichum gloeosporioides — airborne spores, rain splash",
+          "peak_months": [3, 4, 5, 6],
+          "risk_by_month": {
+            "1": "low", "2": "moderate", "3": "high", "4": "high",
+            "5": "high", "6": "moderate", "7": "low", "8": "low",
+            "9": "none", "10": "none", "11": "none", "12": "low"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Black or dark brown irregular spots on leaves, flowers, and fruit. Blossom blight causing flower death. Fruit surface lesions that deepen in storage.",
+          "symptoms_ur": "پتوں، پھولوں اور پھلوں پر سیاہ یا گہرے بھورے دھبے، پھولوں کا مرنا، پھل پر گہرے زخم جو ذخیرے میں بڑھ جاتے ہیں",
+          "advisory_en": "In South Punjab mango orchards (Multan, Lodhran), Anthracnose is the most economically damaging disease, peaking during March–May when flowering and early fruit set coincide with warm humid weather. AARI Faisalabad trials confirm Nativo 75WDG (Tebuconazole + Trifloxystrobin) as the most effective fungicide — 3 bloom sprays at 15-day intervals starting at 25% flowering. Avoid wetting foliage during flowering. Do not apply within 7 days of harvest.",
+          "advisory_ur": "مارچ تا مئی میں پھول آتے وقت بیماری سب سے زیادہ نقصان کرتی ہے۔ AARI فیصل آباد کی تحقیق کے مطابق Nativo 75WDG سب سے مؤثر ہے — 25 فیصد پھول آنے پر شروع کریں اور 15 دن کے وقفے سے 3 چھڑکاؤ کریں۔",
+          "source": "AARI Faisalabad — Plant Pathology Research Institute; Annual Detail Report 2012-13",
+          "source_detail": "Evaluation of fungicides for control of blossom blight & powdery mildew of mango, AARI Faisalabad Annual Detail Report 2012–2013, pp. 72–73"
+        },
+        {
+          "id": "powdery_mildew_mango",
+          "name_en": "Powdery Mildew",
+          "name_ur": "سفید پھپھوندی",
+          "type": "Fungal",
+          "vector": "Oidium mangiferae — airborne conidia",
+          "peak_months": [2, 3, 4],
+          "risk_by_month": {
+            "1": "moderate", "2": "high", "3": "high", "4": "moderate",
+            "5": "low", "6": "none", "7": "none", "8": "none",
+            "9": "none", "10": "none", "11": "none", "12": "low"
+          },
+          "risk_level": "high",
+          "symptoms_en": "White powdery coating on leaves, new shoots, and flowers. Flower and young fruit drop. Severe cases cause complete loss of mango setting.",
+          "symptoms_ur": "پتوں، نئی کونپلوں اور پھولوں پر سفید آٹے جیسی تہہ، پھول اور چھوٹے پھلوں کا گرنا",
+          "advisory_en": "Powdery Mildew is most severe in South Punjab mango orchards during February–April when cool nights and dry days create ideal spore germination conditions. AARI trials show Nativo 75WDG gives 85–90% control. Wettable Sulfur (Thiovit 800g/acre) is an affordable alternative — do NOT spray sulfur when temperature exceeds 35°C as it causes leaf burn.",
+          "advisory_ur": "فروری تا اپریل میں ٹھنڈی راتیں اور گرم دن بیماری کو فروغ دیتے ہیں۔ Nativo 75WDG سب سے مؤثر ہے۔ گندھک (Thiovit) 800 گرام فی ایکڑ متبادل ہے لیکن 35 ڈگری سے زیادہ گرمی میں نہ لگائیں۔",
+          "source": "AARI Faisalabad — Plant Pathology Research Institute; CABI Crop Protection Compendium",
+          "source_detail": "AARI Faisalabad Annual Detail Report 2012–2013; Reuveni M. (2000) Efficacy of trifloxystrobin against powdery mildew on mango. Crop Prot. 19:335–341"
+        },
+        {
+          "id": "sooty_mould",
+          "name_en": "Sooty Mould",
+          "name_ur": "کالی پھپھوندی",
+          "type": "Fungal (secondary)",
+          "vector": "Follows honeydew from mealybugs, aphids, scale insects",
+          "peak_months": [4, 5, 6, 7],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "low", "4": "high",
+            "5": "high", "6": "high", "7": "moderate", "8": "low",
+            "9": "none", "10": "none", "11": "none", "12": "none"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Black soot-like coating on leaf surfaces, covering stomata and reducing photosynthesis. Always associated with sap-sucking insects below.",
+          "symptoms_ur": "پتوں پر کالی کاجل جیسی تہہ، سانس لینے کے سوراخ بند ہو جاتے ہیں",
+          "advisory_en": "Sooty Mould in mango is secondary to mealybug and aphid infestations, peaking during April–July in South Punjab. Control the insect vector first with Imidacloprid (Confidor 200SL, 250ml/acre). Then wash honeydew from leaf surfaces with a dilute starch solution. Healthy canopy management reduces pest pressure.",
+          "advisory_ur": "کالی پھپھوندی چھالیا اور جوؤں کی وجہ سے ہوتی ہے — پہلے کیڑوں کو Confidor 200SL سے کنٹرول کریں، پھر پتوں کو نشاستے کے پانی سے دھوئیں۔",
+          "source": "AARI Faisalabad; FAO Pakistan Crop Protection Bulletins",
+          "source_detail": "FAO Pakistan — Integrated Pest Management for Mango; AARI Faisalabad Entomological Research Institute"
+        },
+        {
+          "id": "bacterial_canker_mango",
+          "name_en": "Bacterial Canker",
+          "name_ur": "کینکر بیماری",
+          "type": "Bacterial",
+          "vector": "Xanthomonas campestris — rain splash, pruning wounds",
+          "peak_months": [6, 7, 8],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "low", "4": "low",
+            "5": "moderate", "6": "high", "7": "high", "8": "moderate",
+            "9": "low", "10": "none", "11": "none", "12": "none"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Water-soaked angular spots on leaves turning brown, raised corky lesions on fruit, sticky gum exudation from infected stems",
+          "symptoms_ur": "پتوں پر پانی جذب شدہ دھبے جو بھورے ہو جاتے ہیں، پھلوں پر ابھرے ہوئے کھردرے دھبے، تنوں سے گوند کا نکلنا",
+          "advisory_en": "Bacterial Canker risk rises sharply in South Punjab mango orchards during June–August monsoon season. Apply Copper Oxychloride (Blitox 50, 3g/litre) 3–4 times per season. Prune and burn infected branches immediately. Sterilize pruning tools with bleach between trees to prevent spread.",
+          "advisory_ur": "مون سون (جون تا اگست) میں بیماری تیزی سے پھیلتی ہے۔ Blitox 50 (3 گرام فی لیٹر) سیزن میں 3-4 بار لگائیں۔ متاثرہ شاخیں کاٹ کر جلائیں اور اوزاروں کو برائٹیکس سے صاف کریں۔",
+          "source": "FAO Pakistan; AARI Faisalabad Plant Pathology Research Institute",
+          "source_detail": "FAO Pakistan — Mango Production and Protection; Pakistan Journal of Phytopathology"
+        }
+      ]
+    },
+    {
+      "id": "corn",
+      "name_en": "Corn (Maize)",
+      "name_ur": "مکئی",
+      "icon": "🌽",
+      "sowing_months": [2, 3, 7, 8],
+      "harvest_months": [6, 7, 11, 12],
+      "regions": ["Multan", "Khanewal", "Muzaffargarh", "DG Khan"],
+      "diseases": [
+        {
+          "id": "maize_blight",
+          "name_en": "Maize Blight (Northern Corn Leaf Blight)",
+          "name_ur": "پتوں کی جھلساؤ",
+          "type": "Fungal",
+          "vector": "Exserohilum turcicum — airborne spores",
+          "peak_months": [7, 8, 9],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "low", "4": "low",
+            "5": "moderate", "6": "moderate", "7": "high", "8": "high",
+            "9": "high", "10": "moderate", "11": "none", "12": "none"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Long elliptical gray-green to tan lesions (5–15cm) on leaves starting from lower leaves, severe in humid conditions causing premature plant death",
+          "symptoms_ur": "پتوں پر لمبے سرمئی سبز یا ہلکے بھورے دھبے (5-15 سینٹی میٹر) جو نچلے پتوں سے شروع ہوتے ہیں",
+          "advisory_en": "Maize Blight peaks during July–September in South Punjab Kharif season when monsoon humidity accelerates fungal sporulation. University of Agriculture Faisalabad research confirms susceptibility increases after tasseling stage. Apply Nativo 75WG (80g/acre) or Tilt 250EC (200ml/acre) at first disease sign. Repeat after 14 days. Avoid dense planting that restricts air circulation.",
+          "advisory_ur": "جولائی تا ستمبر مون سون کی نمی میں بیماری تیزی سے بڑھتی ہے۔ پہلی علامت پر Nativo 75WG (80 گرام/ایکڑ) یا Tilt 250EC (200 ملی لیٹر/ایکڑ) لگائیں اور 14 دن بعد دہرائیں۔ گھنی بوائی سے گریز کریں۔",
+          "source": "University of Agriculture Faisalabad; FAO Pakistan; CABI",
+          "source_detail": "UAF Department of Plant Pathology — Disease Management in Kharif Crops; CABI Crop Protection Compendium, Exserohilum turcicum"
+        },
+        {
+          "id": "common_rust",
+          "name_en": "Common Rust",
+          "name_ur": "عام زنگ",
+          "type": "Fungal",
+          "vector": "Puccinia sorghi — windborne urediniospores",
+          "peak_months": [8, 9, 10],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "low",
+            "5": "low", "6": "moderate", "7": "moderate", "8": "high",
+            "9": "high", "10": "moderate", "11": "none", "12": "none"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Brick-red powdery pustules on both leaf surfaces, leaves turn yellow and die when heavily infected, grain filling severely reduced",
+          "symptoms_ur": "پتوں کی دونوں سطحوں پر اینٹ کے رنگ کے زنگ آلود ابھار، پتوں کا پیلا پڑ کر مرنا، دانے کا نہ بھرنا",
+          "advisory_en": "Common Rust is critical for Kharif maize in South Punjab during August–October. Wind carries spores from infected fields rapidly. Apply Propiconazole (Tilt 250EC) at rust pustule appearance. Research from Pakistan Journal of Agricultural Sciences shows early fungicide application at 5% leaf area affected reduces yield loss by over 60%.",
+          "advisory_ur": "اگست تا اکتوبر میں ہوا کے ذریعے زنگ تیزی سے پھیلتا ہے۔ ابھار ظاہر ہوتے ہی Tilt 250EC لگائیں — 5% پتے متاثر ہونے پر علاج سے 60% سے زیادہ نقصان بچایا جا سکتا ہے۔",
+          "source": "Pakistan Journal of Agricultural Sciences; FAO Pakistan",
+          "source_detail": "Pakistan Journal of Agricultural Sciences — Fungicide Management of Maize Rust in Punjab"
+        },
+        {
+          "id": "gray_leaf_spot",
+          "name_en": "Gray Leaf Spot",
+          "name_ur": "پتوں کے دھبے",
+          "type": "Fungal",
+          "vector": "Cercospora zeae-maydis — airborne and rain-splash",
+          "peak_months": [8, 9],
+          "risk_by_month": {
+            "1": "none", "2": "none", "3": "none", "4": "none",
+            "5": "none", "6": "low", "7": "moderate", "8": "high",
+            "9": "high", "10": "low", "11": "none", "12": "none"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Rectangular pale brown to gray lesions with yellow halos on leaves, restricted by leaf veins, causing severe defoliation in humid conditions",
+          "symptoms_ur": "پتوں پر چوکور ہلکے بھورے تا سرمئی دھبے پیلے کناروں کے ساتھ، نمی میں پتوں کا گرنا",
+          "advisory_en": "Gray Leaf Spot reaches peak risk in South Punjab maize during August–September, especially in fields with poor drainage after monsoon rains. Apply Amistar Top (Azoxystrobin + Difenoconazole) 200ml/acre at tasseling or when 5% plants show symptoms. Do not exceed 2 applications per season.",
+          "advisory_ur": "اگست تا ستمبر میں مون سون کے بعد پانی جمع ہوئے کھیتوں میں خطرہ بڑھتا ہے۔ گوبھر نکلتے وقت Amistar Top 200 ملی لیٹر فی ایکڑ لگائیں — ایک سیزن میں 2 سے زیادہ مرتبہ نہ لگائیں۔",
+          "source": "AARI Faisalabad; University of Agriculture Faisalabad",
+          "source_detail": "UAF Department of Plant Pathology — Cercospora Management in Kharif Maize"
+        }
+      ]
+    },
+    {
+      "id": "potato",
+      "name_en": "Potato",
+      "name_ur": "آلو",
+      "icon": "🥔",
+      "sowing_months": [10, 11],
+      "harvest_months": [1, 2, 3],
+      "regions": ["Multan", "Khanewal", "Vehari", "Muzaffargarh"],
+      "diseases": [
+        {
+          "id": "late_blight",
+          "name_en": "Late Blight",
+          "name_ur": "دیر سے جھلساؤ",
+          "type": "Oomycete (Water Mould)",
+          "vector": "Phytophthora infestans — airborne sporangia, water-splash",
+          "peak_months": [11, 12, 1, 2],
+          "risk_by_month": {
+            "1": "high", "2": "high", "3": "moderate", "4": "none",
+            "5": "none", "6": "none", "7": "none", "8": "none",
+            "9": "none", "10": "low", "11": "high", "12": "high"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Dark water-soaked lesions on leaves expanding rapidly in wet conditions, white fungal growth on leaf undersides, tuber rot with reddish-brown internal discoloration",
+          "symptoms_ur": "پتوں پر گہرے پانی جذب شدہ دھبے جو تیزی سے پھیلتے ہیں، پتوں کی پچھلی طرف سفید پھپھوندی، آلو اندر سے بھورا ہونا",
+          "advisory_en": "Late Blight is the most destructive potato disease in South Punjab, historically peaking during November–February when cool temperatures (10–20°C) and high humidity create optimal infection conditions. NARC Pakistan research shows Ridomil Gold 68WP (700g/acre) gives highest control. Apply at first disease sign. Repeat at 10-day intervals. Do NOT underdose — underdosing creates fungicide-resistant strains. Use 250L water per acre for full coverage.",
+          "advisory_ur": "نومبر تا فروری میں ٹھنڈ اور نمی بیماری کے لیے بہترین حالت بناتی ہے۔ NARC پاکستان کی تحقیق کے مطابق Ridomil Gold 68WP سب سے مؤثر ہے۔ پہلی علامت پر 700 گرام فی ایکڑ لگائیں اور 10 دن بعد دہرائیں — کم خوراک سے دوا مزاحم ہو جاتی ہے۔",
+          "source": "NARC Pakistan; AARI Faisalabad Plant Pathology Research Institute",
+          "source_detail": "NARC Pakistan — Potato Late Blight Management; AARI Faisalabad Annual Report — Fungicide trials on potato diseases 2001–2013 (highest standardization at 26.19%)"
+        },
+        {
+          "id": "early_blight",
+          "name_en": "Early Blight",
+          "name_ur": "ابتدائی جھلساؤ",
+          "type": "Fungal",
+          "vector": "Alternaria solani — airborne conidia",
+          "peak_months": [11, 12, 1],
+          "risk_by_month": {
+            "1": "high", "2": "moderate", "3": "low", "4": "none",
+            "5": "none", "6": "none", "7": "none", "8": "none",
+            "9": "none", "10": "low", "11": "high", "12": "high"
+          },
+          "risk_level": "moderate",
+          "symptoms_en": "Circular dark brown lesions with concentric rings (target-board pattern) on older leaves first, defoliation, reduced tuber size",
+          "symptoms_ur": "بڑے پتوں پر پہلے گول گہرے بھورے دھبے جن میں دائرے ہوتے ہیں، پتوں کا گرنا، آلو چھوٹا رہنا",
+          "advisory_en": "Early Blight in South Punjab potato appears from November and peaks in December–January. It typically precedes Late Blight and weakens the crop. Apply Mancozeb (Dithane M-45) 600g/acre as a preventive spray starting when plants are 30cm tall. Spray every 7 days. Ensure adequate potassium fertilization — potassium-deficient plants are more susceptible.",
+          "advisory_ur": "نومبر سے شروع ہو کر دسمبر تا جنوری عروج پر ہوتی ہے۔ پودے 30 سینٹی میٹر ہونے پر Dithane M-45 (600 گرام/ایکڑ) ہر 7 دن میں لگائیں۔ پوٹاشیم کھاد کافی مقدار میں دیں۔",
+          "source": "AARI Faisalabad Plant Pathology Research Institute; Pakistan Journal of Agricultural Sciences",
+          "source_detail": "AARI Faisalabad 2001–2013 Fungicide Evaluation — Potato diseases had maximum standardization percentage at 30.36%"
+        },
+        {
+          "id": "cyst_nematode",
+          "name_en": "Potato Cyst Nematode",
+          "name_ur": "جڑ کا کیڑا",
+          "type": "Nematode",
+          "vector": "Globodera rostochiensis — soil-borne",
+          "peak_months": [11, 12, 1, 2],
+          "risk_by_month": {
+            "1": "high", "2": "high", "3": "moderate", "4": "none",
+            "5": "none", "6": "none", "7": "none", "8": "none",
+            "9": "none", "10": "low", "11": "high", "12": "high"
+          },
+          "risk_level": "high",
+          "symptoms_en": "Patchy poor growth, yellowing, early senescence without obvious above-ground disease. Tiny white or yellow cysts visible on roots when pulled.",
+          "symptoms_ur": "کھیت میں جگہ جگہ پودوں کی کمزور بڑھوتری، پیلا پن، جڑیں کھینچنے پر چھوٹے سفید یا پیلے گول دانے نظر آتے ہیں",
+          "advisory_en": "Potato Cyst Nematode is widespread in South Punjab potato-growing areas, particularly in fields with continuous potato cultivation. Apply Carbofuran (Furadan 3G) at 6–7 kg/acre at planting time — granular soil application only, never spray. Practice a minimum 3-year crop rotation without potato. Use certified nematode-free seed.",
+          "advisory_ur": "لگاتار آلو لگانے والے کھیتوں میں خطرہ زیادہ ہے۔ بوائی کے وقت Furadan 3G (6-7 کلو/ایکڑ) مٹی میں ملائیں — صرف مٹی میں، چھڑکاؤ نہیں کریں۔ کم از کم 3 سال آلو کی جگہ دوسری فصل لگائیں۔",
+          "source": "FAO Pakistan; AARI Faisalabad Entomological Research Institute",
+          "source_detail": "FAO Pakistan — Potato IPM; AARI Faisalabad — Nematode management in potato crops, South Punjab"
+        }
+      ]
+    }
+  ]
+}

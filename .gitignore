@@ -1,0 +1,9 @@
+venv/
+old-venv/
+
+# Large model files
+models/*.keras
+models/*.h5
+models/*.weights.h5
+
+reference-bank/

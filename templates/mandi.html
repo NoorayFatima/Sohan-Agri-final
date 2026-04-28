@@ -1,0 +1,702 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   SCOPED TO .ml-wrap — never touches navbar
+───────────────────────────────────────────── */
+.ml-wrap {
+  background: #0e2318;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(42,122,75,0.18) 0%, transparent 70%);
+
+  --green:        #2a7a4b;
+  --green-dark:   #1a5232;
+  --green-light:  #eaf5ee;
+  --green-mid:    #b8dfc8;
+  --green-glow:   #5dd48a;
+  --amber:        #b86e00;
+  --amber-light:  #fdf3e3;
+  --amber-mid:    #f5d38a;
+  --red:          #b83228;
+  --red-light:    #fdecea;
+
+  --card:         #ffffff;
+  --raised:       #f6f3ee;
+  --sunken:       #ece8e0;
+  --border:       #ddd8ce;
+  --border-s:     #bfb9ad;
+
+  --text-h:       #161612;
+  --text-b:       #2a2a24;
+  --text-s:       #545048;
+  --text-m:       #857f74;
+
+  --radius:       16px;
+  --radius-sm:    10px;
+  --radius-pill:  100px;
+  --shadow:       0 2px 12px rgba(0,0,0,0.09), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:    0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.06);
+  --ease:         cubic-bezier(0.4,0,0.2,1);
+}
+
+.ml-wrap .hidden { display: none !important; }
+
+.ml-page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 16px 80px;
+}
+
+/* ── HEADER ── */
+.ml-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  margin-bottom: 26px;
+}
+
+.ml-brand { display: flex; align-items: center; gap: 13px; }
+
+.ml-brand-mark {
+  width: 42px; height: 42px;
+  background: var(--green);
+  border-radius: 12px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1), 0 4px 12px rgba(42,122,75,0.5);
+}
+
+.ml-brand-mark svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ml-brand-name { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.4px; line-height: 1.1; }
+.ml-brand-name em { color: var(--green-glow); font-style: normal; }
+.ml-brand-sub  { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.42); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+.ml-live-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.7);
+}
+
+.ml-live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green-glow);
+  box-shadow: 0 0 0 3px rgba(93,212,138,0.25);
+  flex-shrink: 0;
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.ml-live-dot.stale   { background: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,0.25); animation: none; }
+.ml-live-dot.offline { background: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,0.25); animation: none; }
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(93,212,138,0.25); }
+  50%       { box-shadow: 0 0 0 7px rgba(93,212,138,0.07); }
+}
+
+/* ── PAGE TITLE ── */
+.ml-page-title { margin-bottom: 20px; }
+.ml-page-title h2 { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1.15; }
+.ml-page-title h2 em { color: var(--green-glow); font-style: normal; }
+.ml-page-title p  { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.48); margin-top: 5px; }
+
+/* Urdu subtitle in title block */
+.ml-page-title-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 15px; font-weight: 500;
+  color: rgba(255,255,255,0.38);
+  direction: rtl; display: block;
+  margin-top: 4px;
+}
+
+/* ── OFFLINE BANNER ── */
+.ml-offline-banner {
+  display: none; align-items: center; gap: 10px;
+  background: rgba(250,204,21,0.08);
+  border: 1px solid rgba(250,204,21,0.25);
+  border-radius: 8px; padding: 10px 16px;
+  margin-bottom: 14px;
+  font-size: 13px; font-weight: 600;
+  color: rgba(250,204,21,0.85);
+}
+.ml-offline-banner.visible { display: flex; }
+
+/* ── UPDATE BAR ── */
+.ml-update-bar {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px; padding: 10px 16px;
+  margin-bottom: 18px;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.ml-update-text  { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.42); }
+.ml-update-source { font-size: 11px; font-weight: 600; color: rgba(93,212,138,0.6); display: flex; align-items: center; gap: 5px; }
+
+/* ── SUMMARY STAT CARDS ── */
+.ml-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 20px;
+}
+@media (max-width: 680px) { .ml-stats-strip { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 380px) { .ml-stats-strip { grid-template-columns: 1fr; } }
+
+.ml-stat-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  transition: all 0.18s var(--ease);
+}
+
+.ml-stat-card:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-2px);
+}
+
+/* Skeleton shimmer */
+.ml-stat-card.skeleton .ml-stat-price,
+.ml-stat-card.skeleton .ml-stat-label { background: rgba(255,255,255,0.1); color: transparent; border-radius: 4px; animation: shimmer 1.4s ease-in-out infinite; }
+
+.ml-stat-icon-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ml-stat-icon { font-size: 18px; line-height: 1; }
+.ml-stat-en   { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; }
+.ml-stat-ur   { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.35); direction: rtl; margin-top: 1px; }
+
+.ml-stat-price {
+  font-size: 21px; font-weight: 800; color: #fff;
+  letter-spacing: -0.5px; line-height: 1; margin-bottom: 2px;
+}
+
+.ml-stat-label {
+  font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,0.35); margin-top: 4px;
+}
+
+.ml-stat-change { font-size: 11px; font-weight: 700; margin-top: 5px; }
+.ml-stat-change.up   { color: var(--green-glow); }
+.ml-stat-change.down { color: #f87171; }
+.ml-stat-change.flat { color: rgba(255,255,255,0.35); }
+
+/* ── CITY TABS + MAIN TABLE CARD ── */
+.ml-table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* City tabs header */
+.ml-city-head {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  background: var(--card);
+}
+
+.ml-city-label {
+  display: flex; flex-direction: column; gap: 1px;
+}
+
+.ml-city-label-en {
+  font-size: 11px; font-weight: 700; color: var(--text-m);
+  letter-spacing: 0.09em; text-transform: uppercase;
+}
+
+.ml-city-label-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 12px; font-weight: 500; color: var(--text-m);
+  direction: rtl;
+}
+
+/* City tabs pill group */
+.ml-city-tabs {
+  display: flex; gap: 4px;
+  background: var(--sunken);
+  padding: 3px; border-radius: 9px;
+  flex-wrap: wrap;
+}
+
+.ml-city-tab {
+  padding: 7px 14px;
+  border: none; border-radius: 6px;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-m);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+  white-space: nowrap;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1px;
+}
+
+.ml-city-tab .tab-en { font-size: 12px; font-weight: 700; }
+.ml-city-tab .tab-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 11px; font-weight: 500;
+  color: var(--text-m); direction: rtl;
+}
+
+.ml-city-tab.active {
+  background: var(--card);
+  color: var(--green-dark);
+  box-shadow: var(--shadow);
+}
+
+.ml-city-tab.active .tab-ur { color: var(--green); }
+
+/* Record count badge */
+.ml-count-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-light);
+  color: var(--green-dark);
+  border: 1px solid var(--green-mid);
+  flex-shrink: 0;
+}
+
+/* Search row */
+.ml-search-row {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+
+.ml-search-input {
+  flex: 1; min-width: 180px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-b); outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.ml-search-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(42,122,75,0.12); }
+.ml-search-input::placeholder { color: var(--text-m); }
+
+.ml-sort-select {
+  padding: 10px 32px 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23857f74' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-s); outline: none;
+  cursor: pointer; appearance: none;
+  transition: border-color 0.18s;
+}
+
+.ml-sort-select:focus { border-color: var(--green); }
+
+/* ── TABLE ── */
+.ml-table-wrap { overflow-x: auto; }
+.ml-table { width: 100%; border-collapse: collapse; }
+
+.ml-table thead tr { background: var(--raised); border-bottom: 1.5px solid var(--border); }
+
+.ml-table th {
+  padding: 11px 16px;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-m); letter-spacing: 0.07em;
+  text-transform: uppercase; text-align: left;
+  white-space: nowrap;
+}
+
+.ml-table th .th-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 11px; font-weight: 500;
+  color: var(--text-m); direction: rtl;
+  display: block; margin-top: 1px;
+  letter-spacing: 0; text-transform: none;
+}
+
+.ml-table th.right { text-align: right; }
+
+.ml-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.14s;
+}
+
+.ml-table tbody tr:last-child { border-bottom: none; }
+.ml-table tbody tr:hover { background: rgba(42,122,75,0.03); }
+
+.ml-table td {
+  padding: 13px 16px;
+  font-size: 14px; color: var(--text-b);
+  vertical-align: middle;
+}
+
+.ml-table td.right { text-align: right; }
+
+/* Shimmer skeleton */
+.ml-table tbody tr.skeleton-row td div {
+  height: 14px; background: var(--sunken);
+  border-radius: 4px; animation: shimmer 1.4s ease-in-out infinite;
+}
+.ml-table tbody tr.skeleton-row:nth-child(even) td div { animation-delay: 0.2s; }
+
+/* Commodity cell — two-line bilingual */
+.ml-commodity-cell { display: flex; align-items: center; gap: 11px; }
+
+.ml-commodity-icon-wrap {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--green-light);
+  display: grid; place-items: center;
+  font-size: 18px; flex-shrink: 0;
+  border: 1px solid var(--green-mid);
+}
+
+.ml-commodity-texts { display: flex; flex-direction: column; gap: 1px; }
+
+.ml-commodity-name-en {
+  font-size: 14px; font-weight: 700;
+  color: var(--text-h); line-height: 1.2;
+}
+
+.ml-commodity-name-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--text-m); direction: rtl;
+  line-height: 1.7;
+}
+
+/* Price cells */
+.ml-price-min { font-weight: 600; color: var(--text-s); font-size: 13px; }
+.ml-price-max { font-weight: 800; color: var(--green-dark); font-size: 15px; }
+.ml-price-avg { font-weight: 800; color: var(--amber); font-size: 15px; }
+
+/* Change badge */
+.ml-change-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 12px; font-weight: 700;
+  padding: 3px 8px; border-radius: var(--radius-pill);
+}
+.ml-change-badge.up   { background: #eaf6ee; color: #1a6b3a; }
+.ml-change-badge.down { background: #fdecea; color: #9b2a2a; }
+.ml-change-badge.flat { background: #f5f3ef; color: #857f74; }
+
+/* Unit tag */
+.ml-unit-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: var(--radius-pill);
+  background: rgba(42,122,75,0.08); color: var(--green-dark);
+  border: 1px solid rgba(42,122,75,0.15); letter-spacing: 0.05em;
+}
+
+/* Empty state */
+.ml-empty {
+  padding: 40px 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.ml-empty-icon { width: 50px; height: 50px; background: var(--green-light); border-radius: 14px; display: grid; place-items: center; font-size: 24px; }
+.ml-empty-title { font-size: 16px; font-weight: 700; color: var(--text-h); }
+.ml-empty-body-en { font-size: 13px; font-weight: 500; color: var(--text-m); max-width: 280px; line-height: 1.6; }
+.ml-empty-body-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 14px; font-weight: 500; color: var(--text-m); direction: rtl; margin-top: 4px; }
+
+/* ── INFO CARDS ROW ── */
+.ml-info-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 16px;
+}
+@media (max-width: 600px) { .ml-info-row { grid-template-columns: 1fr; } }
+
+.ml-info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+
+.ml-info-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--raised);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.ml-info-head-icon { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+.ml-info-head-icon.amber { background: var(--amber-light); }
+.ml-info-head-icon.green { background: var(--green-light); }
+
+.ml-info-title-block { display: flex; flex-direction: column; gap: 1px; }
+.ml-info-title-en { font-size: 12px; font-weight: 700; color: var(--text-s); letter-spacing: 0.06em; text-transform: uppercase; }
+.ml-info-title-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--text-m); direction: rtl; }
+
+.ml-info-body { padding: 14px 16px; }
+
+/* Trend table */
+.ml-trend-table { width: 100%; border-collapse: collapse; }
+.ml-trend-table tr { border-bottom: 1px solid var(--border); }
+.ml-trend-table tr:last-child { border-bottom: none; }
+.ml-trend-table td { padding: 9px 0; font-size: 13px; color: var(--text-s); }
+.ml-trend-table td.name-cell { display: flex; flex-direction: column; gap: 1px; }
+.ml-trend-table td.name-cell .en { font-weight: 600; color: var(--text-b); font-size: 13px; }
+.ml-trend-table td.name-cell .ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--text-m); direction: rtl; }
+.ml-trend-table td.val { font-weight: 700; text-align: right; font-size: 13px; }
+
+/* Mini bar chart */
+.ml-mini-bar-row { display: flex; flex-direction: column; gap: 12px; }
+.ml-mini-bar { display: flex; align-items: center; gap: 10px; }
+.ml-mini-bar-labels { display: flex; flex-direction: column; width: 90px; flex-shrink: 0; gap: 1px; }
+.ml-mini-bar-labels .lbl-en { font-size: 11px; font-weight: 600; color: var(--text-s); line-height: 1.2; }
+.ml-mini-bar-labels .lbl-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 11px; font-weight: 500; color: var(--text-m); direction: rtl; line-height: 1.7; }
+.ml-mini-bar-track { flex: 1; height: 8px; background: var(--sunken); border-radius: 4px; overflow: hidden; }
+.ml-mini-bar-fill  { height: 100%; border-radius: 4px; background: var(--green); transition: width 0.6s var(--ease); }
+.ml-mini-bar-fill.amber { background: var(--amber); }
+.ml-mini-bar-val   { width: 64px; text-align: right; font-weight: 700; color: var(--text-b); font-size: 12px; flex-shrink: 0; }
+
+/* ── DISCLAIMER ── */
+.ml-disclaimer {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 16px;
+}
+
+.ml-disclaimer-text { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.48); line-height: 1.7; }
+.ml-disclaimer-text a { color: rgba(93,212,138,0.7); text-decoration: none; }
+.ml-disclaimer-text a:hover { color: #5dd48a; }
+.ml-disclaimer-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.35); direction: rtl; display: block; margin-top: 6px; }
+
+/* ── SHIMMER ── */
+@keyframes shimmer { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .ml-table th:nth-child(3),
+  .ml-table td:nth-child(3) { display: none; }  /* hide Min on mobile */
+  .ml-page-title h2 { font-size: 21px; }
+  .ml-search-row { flex-direction: column; align-items: stretch; }
+  .ml-sort-select { width: 100%; }
+  .ml-city-tabs { overflow-x: auto; flex-wrap: nowrap; }
+}
+</style>
+
+<div class="ml-wrap">
+<div class="ml-page">
+
+  <!-- HEADER -->
+  <header class="ml-header">
+    <div class="ml-brand">
+      <div class="ml-brand-mark">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ml-brand-name">Sohan<em>-Agri</em></div>
+        <div class="ml-brand-sub">Mandi Live Rates</div>
+      </div>
+    </div>
+    <div class="ml-live-pill">
+      <div class="ml-live-dot" id="liveDot"></div>
+      <span id="lastUpdatedPill">قیمتیں لوڈ ہو رہی ہیں...</span>
+    </div>
+  </header>
+
+  <!-- PAGE TITLE -->
+  <div class="ml-page-title">
+    <h2>Mandi <em>Live Rates</em></h2>
+    <p>Wholesale market prices for South Punjab , auto-updated daily from AMIS Punjab.</p>
+    <span class="ml-page-title-ur">جنوبی پنجاب کی منڈیوں کی تازہ ترین قیمتیں , روزانہ AMIS پنجاب سے اپڈیٹ</span>
+  </div>
+
+  <!-- OFFLINE BANNER -->
+  <div class="ml-offline-banner" id="offlineBanner">
+    <span style="font-size:16px;">📵</span>
+    <div>
+      You are offline — showing last cached prices from your device.
+      <span style="font-family:'Noto Nastaliq Urdu',serif;font-size:13px;direction:rtl;display:block;margin-top:2px;">آپ آف لائن ہیں — پرانی محفوظ قیمتیں دکھائی جا رہی ہیں</span>
+    </div>
+  </div>
+
+  <!-- UPDATE BAR -->
+  <div class="ml-update-bar">
+    <div class="ml-update-text">
+      Last updated: <strong id="lastUpdatedFull" style="color:rgba(255,255,255,0.6);">—</strong>
+    </div>
+    <div class="ml-update-source">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Source: AMIS Punjab (amis.pk) , Auto-scraped daily
+    </div>
+  </div>
+
+  <!-- SUMMARY STAT CARDS (top 4 commodities for selected city) -->
+  <div class="ml-stats-strip" id="statsStrip">
+    <div class="ml-stat-card skeleton"><div class="ml-stat-price">₨ ——</div><div class="ml-stat-label">Loading...</div></div>
+    <div class="ml-stat-card skeleton"><div class="ml-stat-price">₨ ——</div><div class="ml-stat-label">Loading...</div></div>
+    <div class="ml-stat-card skeleton"><div class="ml-stat-price">₨ ——</div><div class="ml-stat-label">Loading...</div></div>
+    <div class="ml-stat-card skeleton"><div class="ml-stat-price">₨ ——</div><div class="ml-stat-label">Loading...</div></div>
+  </div>
+
+  <!-- MAIN TABLE CARD -->
+  <div class="ml-table-card">
+
+    <!-- City Tabs Header -->
+    <div class="ml-city-head">
+      <div class="ml-city-label">
+        <span class="ml-city-label-en">Select City / </span>
+        <span class="ml-city-label-ur">شہر منتخب کریں</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="ml-city-tabs" id="cityTabs">
+          <!-- Populated by JS from data -->
+        </div>
+        <span class="ml-count-badge" id="countBadge">—</span>
+      </div>
+    </div>
+
+    <!-- Search + Sort -->
+    <div class="ml-search-row">
+      <input class="ml-search-input" type="text" id="searchInput"
+        placeholder="Search commodity (e.g. Wheat, Cotton, Mango)..."
+        oninput="renderTable()">
+      <select class="ml-sort-select" id="sortSelect" onchange="renderTable()">
+        <option value="default">Sort: Default</option>
+        <option value="avg_high">Price: High to Low</option>
+        <option value="avg_low">Price: Low to High</option>
+        <option value="name_az">Name: A to Z</option>
+        <option value="change_up">Change: Rising First</option>
+        <option value="change_down">Change: Falling First</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <div class="ml-table-wrap">
+      <table class="ml-table">
+        <thead>
+          <tr>
+            <th style="min-width:220px;">
+              Commodity
+              <span class="th-ur">اجناس</span>
+            </th>
+            <th class="right">
+              Min Price (Rs)
+              <span class="th-ur">کم از کم قیمت</span>
+            </th>
+            <th class="right">
+              Max Price (Rs)
+              <span class="th-ur">زیادہ سے زیادہ</span>
+            </th>
+            <th class="right">
+              Avg Price (Rs)
+              <span class="th-ur">اوسط قیمت</span>
+            </th>
+            <th class="right">
+              Change
+              <span class="th-ur">تبدیلی</span>
+            </th>
+            <th>
+              Unit
+              <span class="th-ur">وزن</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="skeleton-row"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="skeleton-row"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="skeleton-row"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="skeleton-row"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+          <tr class="skeleton-row"><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td><td><div></div></td></tr>
+        </tbody>
+      </table>
+
+      <div id="emptyState" class="ml-empty hidden">
+        <div class="ml-empty-icon">🔍</div>
+        <div class="ml-empty-title">No Results Found</div>
+        <p class="ml-empty-body-en">No commodities match your search in this city. Try a different keyword.</p>
+        <p class="ml-empty-body-ur">اس شہر میں آپ کی تلاش کا کوئی نتیجہ نہیں ملا</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO CARDS 
+  <div class="ml-info-row">
+
+    <TopPrice Movers 
+    <div class="ml-info-card">
+      <div class="ml-info-head">
+        <div class="ml-info-head-icon amber">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b86e00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="ml-info-title-block">
+          <span class="ml-info-title-en">Biggest Price Movers</span>
+          <span class="ml-info-title-ur">سب سے زیادہ قیمت تبدیلی</span>
+        </div>
+      </div>
+      <div class="ml-info-body">
+        <table class="ml-trend-table" id="trendTable">
+          <tr><td style="color:var(--text-m);font-size:13px;padding:16px 0;">Loading movers...</td></tr>
+        </table>
+      </div>
+    </div>
+
+     Price Comparison Bar 
+    <div class="ml-info-card">
+      <div class="ml-info-head">
+        <div class="ml-info-head-icon green">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2a7a4b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="ml-info-title-block">
+          <span class="ml-info-title-en">Top Prices — Selected City (Rs/40kg)</span>
+          <span class="ml-info-title-ur">منتخب شہر کی اعلی قیمتیں</span>
+        </div>
+      </div>
+      <div class="ml-info-body">
+        <div class="ml-mini-bar-row" id="barChart">
+          <div style="color:var(--text-m);font-size:13px;">Loading chart...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>-->
+
+  <!-- DISCLAIMER -->
+  <div class="ml-disclaimer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div class="ml-disclaimer-text">
+      <strong style="color:rgba(255,255,255,0.6);">Disclaimer:</strong>
+      Prices are wholesale (mandi) rates auto-scraped from
+      <a href="http://www.amis.pk" target="_blank" rel="noopener">AMIS Punjab</a>
+      (Directorate of Agriculture, Economics &amp; Marketing, Punjab Government).
+      Actual transaction prices may vary by grade, moisture content, and auction results.
+      All prices are in Pakistani Rupees (PKR) per 40 kg (1 Mann) unless stated otherwise.
+      <span class="ml-disclaimer-ur">قیمتیں AMIS پنجاب سے لی گئی ہیں — اصل منڈی قیمتیں مختلف ہو سکتی ہیں۔ تمام قیمتیں ۴۰ کلو (۱ من) فی پاکستانی روپے میں ہیں</span>
+    </div>
+  </div>
+
+</div><!-- /ml-page -->
+</div><!-- /ml-wrap -->
+
+<script src="{{ url_for('static', filename='js/mandi_live.js') }}"></script>
+{% endblock %}

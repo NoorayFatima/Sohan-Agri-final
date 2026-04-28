@@ -1,0 +1,1231 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"
+  rel="stylesheet">
+
+<style>
+  /* ─────────────────────────────────────────────
+   SCOPED TO .pc-wrap — never touches navbar
+───────────────────────────────────────────── */
+  .pc-wrap {
+    background: #0e2318;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(42, 122, 75, 0.18) 0%, transparent 70%);
+
+    --green: #2a7a4b;
+    --green-dark: #1a5232;
+    --green-light: #eaf5ee;
+    --green-mid: #b8dfc8;
+    --amber: #b86e00;
+    --amber-light: #fdf3e3;
+    --amber-mid: #f5d38a;
+    --red: #b83228;
+    --red-light: #fdecea;
+    --blue: #1d6fa4;
+    --blue-light: #e8f4fc;
+    --blue-mid: #a8d4ee;
+
+    --card: #ffffff;
+    --raised: #f6f3ee;
+    --sunken: #ece8e0;
+    --border: #ddd8ce;
+    --border-s: #bfb9ad;
+
+    --text-h: #161612;
+    --text-b: #2a2a24;
+    --text-s: #545048;
+    --text-m: #857f74;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-pill: 100px;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pc-page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 16px 80px;
+  }
+
+  /* ── HEADER ── */
+  .pc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .pc-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .pc-brand-mark {
+    width: 42px;
+    height: 42px;
+    background: var(--green);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(42, 122, 75, 0.5);
+  }
+
+  .pc-brand-mark svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pc-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+  }
+
+  .pc-brand-name em {
+    color: #5dd48a;
+    font-style: normal;
+  }
+
+  .pc-brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .pc-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: var(--radius-pill);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.18s var(--ease);
+  }
+
+  .pc-back-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .pc-back-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ── PAGE TITLE ── */
+  .pc-page-title {
+    margin-bottom: 24px;
+  }
+
+  .pc-page-title h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .pc-page-title h2 em {
+    color: #5dd48a;
+    font-style: normal;
+  }
+
+  .pc-page-title p {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+    max-width: 680px;
+    line-height: 1.65;
+  }
+
+  .pc-title-ur {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.74);
+    direction: rtl;
+    line-height: 2;
+  }
+
+  /* ── CARD ── */
+  .pc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .pc-card-head {
+    padding: 14px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pc-card-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-m);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .pc-step-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid var(--green-mid);
+  }
+
+  .pc-card-body {
+    padding: 20px;
+  }
+
+  /* ── ERROR BOX ── */
+  .pc-error-box {
+    margin-top: 14px;
+    background: var(--red-light);
+    border: 1.5px solid #f3b7b2;
+    color: var(--red);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .pc-error-box .ur {
+    display: block;
+    margin-top: 4px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    line-height: 2;
+  }
+
+  /* ── FORM GRID ── */
+  .pc-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .pc-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pc-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .pc-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-s);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pc-label-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-m);
+    direction: rtl;
+  }
+
+  .pc-select,
+  .pc-input {
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-b);
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .pc-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23857f74' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .pc-select:focus,
+  .pc-input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(42, 122, 75, 0.12);
+  }
+
+  .pc-area-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .pc-area-row .pc-input {
+    flex: 1;
+  }
+
+  .pc-unit-toggle {
+    display: flex;
+    background: var(--sunken);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .pc-unit-btn {
+    padding: 0 14px;
+    border: none;
+    background: transparent;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-m);
+    cursor: pointer;
+    transition: all 0.16s var(--ease);
+    white-space: nowrap;
+  }
+
+  .pc-unit-btn.active {
+    background: var(--green);
+    color: #fff;
+  }
+
+  /* ── CALCULATE BUTTON ── */
+  .pc-calc-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 3px 12px rgba(42, 122, 75, 0.35);
+    margin-top: 15px;
+  }
+
+  .pc-calc-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .pc-calc-btn:hover {
+    background: var(--green-dark);
+    box-shadow: 0 5px 18px rgba(42, 122, 75, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .pc-calc-btn:active {
+    transform: translateY(0);
+  }
+
+  /* ── RESULT CARD ── */
+  .pc-result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: slideUp 0.35s var(--ease) both;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* result hero */
+  .pc-res-hero {
+    background: linear-gradient(135deg, #e8f5ed 0%, #f8fbf9 100%);
+    border-bottom: 1px solid var(--green-mid);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .pc-res-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--green-light);
+    border: 2px solid var(--green-mid);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .pc-res-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pc-res-crop-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--amber-light);
+    border: 1.5px solid var(--amber-mid);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pc-res-disease {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-h);
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+  }
+
+  .pc-res-disease-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--green-dark);
+    direction: rtl;
+    line-height: 2;
+    margin-top: 2px;
+  }
+
+  /* ── DISCLAIMER ── */
+  .pc-disclaimer {
+    margin: 18px 20px 0;
+    background: #fffaf0;
+    border: 1px solid #edd8b0;
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+
+  .pc-disclaimer-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .pc-disclaimer-body {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-s);
+    line-height: 1.7;
+  }
+
+  .pc-disclaimer-body .ur {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    line-height: 2;
+  }
+
+  /* water summary strip */
+  .pc-water-strip {
+    margin: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .pc-water-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pc-stat-box {
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .pc-stat-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green-dark);
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .pc-stat-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-m);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pc-stat-lbl .ur {
+    display: block;
+    margin-top: 4px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 13px;
+    font-weight: 600;
+    direction: rtl;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* pesticide cards grid */
+  .pc-pesticide-grid {
+    padding: 0 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 760px) {
+    .pc-pesticide-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pc-pest-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+  }
+
+  .pc-pest-card:hover {
+    border-color: var(--border-s);
+    box-shadow: var(--shadow);
+  }
+
+ .pc-pest-card.ur-card {
+  direction: rtl;
+}
+
+.pc-pest-card.ur-card .pc-pest-head {
+  flex-direction: row-reverse;
+}
+
+.pc-pest-card.ur-card .pc-pest-rows {
+  direction: rtl;
+}
+
+.pc-pest-card.ur-card .pc-pest-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  align-items: start;
+  direction: rtl;
+}
+
+.pc-pest-card.ur-card .pc-pest-row-lbl {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 2;
+  text-align: right;
+  color: var(--text-m);
+  justify-self: start;
+}
+
+.pc-pest-card.ur-card .pc-pest-row-val {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 2;
+  text-align: right;
+  color: var(--text-b);
+  justify-self: stretch;
+}
+
+.pc-pest-card.ur-card .pc-pest-row-val.highlight,
+.pc-pest-card.ur-card .pc-pest-row-val.highlight-amber {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+.pc-pest-card.ur-card .pc-lang-chip {
+  order: 2;
+}
+
+.pc-pest-card.ur-card .pc-pest-tag {
+  order: 1;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .pc-pest-card.ur-card .pc-pest-row {
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+  }
+
+  .pc-pest-card.ur-card .pc-pest-row-lbl {
+    font-size: 13px;
+  }
+
+  .pc-pest-card.ur-card .pc-pest-row-val {
+    font-size: 14px;
+  }
+}
+
+  .pc-pest-head {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .pc-pest-head.primary {
+    background: var(--green-light);
+    border-bottom-color: var(--green-mid);
+  }
+
+  .pc-pest-head.alt {
+    background: var(--amber-light);
+    border-bottom-color: var(--amber-mid);
+  }
+
+  .pc-pest-head.info {
+    background: var(--blue-light);
+    border-bottom-color: var(--blue-mid);
+  }
+
+  .pc-pest-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.05em;
+  }
+
+  .pc-pest-tag.primary {
+    background: rgba(42, 122, 75, 0.12);
+    color: var(--green-dark);
+  }
+
+  .pc-pest-tag.alt {
+    background: rgba(184, 110, 0, 0.12);
+    color: var(--amber);
+  }
+
+  .pc-pest-tag.info {
+    background: rgba(29, 111, 164, 0.12);
+    color: var(--blue);
+  }
+
+  .pc-lang-chip {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-m);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-pill);
+    padding: 3px 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .pc-pest-body {
+    padding: 14px;
+    background: var(--card);
+  }
+
+  .pc-pest-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pc-pest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pc-pest-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pc-pest-row-lbl {
+    font-weight: 700;
+    color: var(--text-m);
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+
+  .pc-pest-row-val {
+    font-weight: 700;
+    color: var(--text-b);
+    text-align: right;
+  }
+
+
+  .pc-pest-row-val.highlight {
+    font-size: 16px;
+    color: var(--green-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  .pc-pest-row-val.highlight-amber {
+    font-size: 15px;
+    color: var(--amber);
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  .pc-pest-note {
+    font-size: 11px;
+    color: var(--text-m);
+    line-height: 1.5;
+  }
+
+  /* safety strip */
+  .pc-safety-strip {
+    margin: 0 20px 20px;
+    background: #fff8e8;
+    border: 1.5px solid var(--amber-mid);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .pc-safety-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--amber-light);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .pc-safety-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--amber);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .pc-safety-text {
+    flex: 1;
+  }
+
+  .pc-safety-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .pc-safety-body {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-s);
+    line-height: 1.7;
+  }
+
+  .pc-safety-body .ur {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    line-height: 2;
+  }
+
+  /* print button */
+  .pc-print-row {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: var(--raised);
+    flex-wrap: wrap;
+  }
+
+  .pc-print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-s);
+    background: var(--card);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-b);
+    cursor: pointer;
+    transition: all 0.16s var(--ease);
+  }
+
+  .pc-print-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pc-print-btn:hover {
+    background: var(--sunken);
+  }
+
+  .pc-print-btn.primary-btn {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .pc-print-btn.primary-btn:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+
+  /* ── EMPTY STATE ── */
+  .pc-empty {
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pc-empty-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--green-light);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+  }
+
+  .pc-empty-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pc-empty-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-h);
+  }
+
+  .pc-empty-body {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-s);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .pc-empty-body .ur {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    line-height: 2;
+  }
+
+  /* ── HIDDEN ── */
+  .pc-wrap .hidden {
+    display: none !important;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .pc-page-title h2 {
+      font-size: 21px;
+    }
+
+    .pc-res-disease {
+      font-size: 18px;
+    }
+
+    .pc-calc-btn {
+      padding: 16px;
+      font-size: 15px;
+    }
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    .pc-wrap {
+      background: #fff !important;
+    }
+
+    .pc-header,
+    .pc-page-title,
+    .pc-card,
+    .pc-print-row {
+      box-shadow: none !important;
+    }
+
+    .pc-form-card,
+    .pc-calc-btn,
+    .pc-print-btn,
+    .pc-back-btn {
+      display: none !important;
+    }
+
+    .pc-result-card {
+      animation: none !important;
+    }
+  }
+
+  .pc-btn-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    line-height: 1.8;
+  }
+
+  .pc-pest-card.ur-card .pc-pest-row {
+    flex-direction: row-reverse;
+  }
+
+  .pc-pest-card.ur-card .pc-pest-head {
+    flex-direction: row-reverse;
+  }
+
+  .pc-pest-card.ur-card .pc-lang-chip {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.pc-pest-card.ur-card .pc-pest-tag {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 13px;
+}
+</style>
+
+<div class="pc-wrap">
+  <div class="pc-page">
+
+    <!-- HEADER -->
+    <header class="pc-header">
+      <div class="pc-brand">
+        <div class="pc-brand-mark">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <div class="pc-brand-name">Sohan<em>-Agri</em></div>
+          <div class="pc-brand-sub">Pesticide Calculator</div>
+        </div>
+      </div>
+
+      <a href="{{ url_for('diagnose') }}" class="pc-back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Back to Diagnosis
+      </a>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <div class="pc-page-title">
+      <h2>Pesticide <em>Calculator</em></h2>
+      <p>
+        Select your crop, disease, and field size, get the exact dose of the recommended product for your field.
+        <span class="pc-title-ur">اپنی فصل، بیماری، اور کھیت کا رقبہ منتخب کریں , اپنے کھیت کے لیے تجویز کردہ دوا کی
+          درست مقدار حاصل کریں۔</span>
+      </p>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="pc-card" id="formCard">
+      <div class="pc-card-head">
+        <span class="pc-card-lbl">Enter Field Details</span>
+        <span class="pc-step-tag">Step 1</span>
+      </div>
+
+      <div class="pc-card-body">
+        <div class="pc-form-grid">
+
+          <!-- Crop -->
+          <div class="pc-field">
+            <label class="pc-label" for="cropSelect">
+              Crop
+              <span class="pc-label-ur">فصل</span>
+            </label>
+            <select class="pc-select" id="cropSelect" onchange="onCropChange()">
+              <option value="">-- Select Crop / فصل منتخب کریں --</option>
+              <option value="Corn">Corn — مکئی</option>
+              <option value="Cotton">Cotton — کپاس</option>
+              <option value="Mango">Mango — آم</option>
+              <option value="Potato">Potato — آلو</option>
+            </select>
+          </div>
+
+          <!-- Disease -->
+          <div class="pc-field">
+            <label class="pc-label" for="diseaseSelect">
+              Disease
+              <span class="pc-label-ur">بیماری</span>
+            </label>
+            <select class="pc-select" id="diseaseSelect">
+              <option value="">-- Select Crop First / پہلے فصل منتخب کریں --</option>
+            </select>
+          </div>
+
+          <!-- Field Size -->
+          <div class="pc-field">
+            <label class="pc-label" for="fieldSize">
+              Field Size
+              <span class="pc-label-ur">کھیت کا رقبہ</span>
+            </label>
+            <div class="pc-area-row">
+              <input class="pc-input" type="number" id="fieldSize" placeholder="e.g. 2" min="0.1" step="0.1">
+              <div class="pc-unit-toggle">
+                <button type="button" class="pc-unit-btn active" id="btnAcre" onclick="setUnit('acre')">Acre</button>
+                <button type="button" class="pc-unit-btn" id="btnMarla" onclick="setUnit('marla')">Marla</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Severity -->
+          <div class="pc-field">
+            <label class="pc-label" for="severity">
+              Infection Severity
+              <span class="pc-label-ur">شدت</span>
+            </label>
+            <select class="pc-select" id="severity">
+              <option value="light">Light — ہلکی</option>
+              <option value="moderate" selected>Moderate — درمیانی</option>
+              <option value="severe">Severe — شدید</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculate Button -->
+        <button class="pc-calc-btn" onclick="calculate()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          <span>Calculate Dose</span>
+          <span class="pc-btn-ur">مقدار معلوم کریں</span>
+        </button>
+
+        <div id="calcError" class="pc-error-box hidden" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div id="resultSection" class="hidden">
+      <div class="pc-result-card" id="resultCard">
+
+        <!-- Hero -->
+        <div class="pc-res-hero">
+          <div class="pc-res-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z" />
+              <path d="M8 12l3 3 5-5" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="pc-res-crop-pill" id="resCropPill"></div>
+            <div class="pc-res-disease" id="resDiseaseTitle"></div>
+            <div class="pc-res-disease-ur" id="resDiseaseUrTitle"></div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="pc-disclaimer">
+          <div class="pc-disclaimer-title">Decision Support Notice</div>
+          <div class="pc-disclaimer-body">
+            This calculator gives an estimate based on stored recommendations. Always verify the product label and local
+            agriculture advice before field use.
+            <span class="ur">یہ کیلکولیٹر محفوظ شدہ سفارشات کی بنیاد پر ایک اندازہ دیتا ہے۔ کھیت میں استعمال سے پہلے دوا
+              کے لیبل اور مقامی زرعی مشورے کی تصدیق ضرور کریں۔</span>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="pc-water-strip" id="summaryStats" style="padding-top:0;"></div>
+
+        <!-- Recommendation Cards -->
+        <div class="pc-pesticide-grid" id="pesticideGrid"></div>
+
+        <!-- Safety Warning -->
+        <div class="pc-safety-strip" id="safetyStrip" style="display:none;">
+          <div class="pc-safety-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div class="pc-safety-text">
+            <div class="pc-safety-title">Safety Instructions — حفاظتی ہدایات</div>
+            <div class="pc-safety-body" id="safetyBody"></div>
+          </div>
+        </div>
+
+        <!-- Print / New -->
+        <div class="pc-print-row">
+          <button class="pc-print-btn" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            Print / Print کریں
+          </button>
+
+          <button class="pc-print-btn primary-btn" onclick="resetCalc()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 102.13-9.36L1 10" />
+            </svg>
+            New Calculation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="pc-card" id="emptyState">
+      <div class="pc-empty">
+        <div class="pc-empty-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 14l-5-5 5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 010 11H11" />
+          </svg>
+        </div>
+        <div class="pc-empty-title">Results will appear here</div>
+        <p class="pc-empty-body">
+          Fill in the form above, then tap “Calculate Dose” to see the exact pesticide amounts for your field.
+          <span class="ur">اوپر دی گئی معلومات بھریں، پھر "Calculate Dose" دبائیں تاکہ آپ کے کھیت کے لیے دوا کی صحیح
+            مقدار ظاہر ہو۔</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/pesticide_calc.js') }}"></script>
+
+{% endblock %}

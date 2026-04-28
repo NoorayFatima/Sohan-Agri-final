@@ -1,0 +1,931 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────────────
+   SCOPED TO .di-wrap — never touches navbar or base layout
+───────────────────────────────────────────────────────────────── */
+.di-wrap {
+  background: #0e2318;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(ellipse 80% 45% at 50% 0%,
+    rgba(42,122,75,0.18) 0%, transparent 68%);
+
+  /* Design tokens */
+  --green:        #2a7a4b;
+  --green-dark:   #1a5232;
+  --green-light:  #eaf5ee;
+  --green-mid:    #b8dfc8;
+  --green-glow:   #5dd48a;
+  --amber:        #b86e00;
+  --amber-light:  #fdf3e3;
+  --amber-mid:    #f5d38a;
+  --red:          #b83228;
+  --red-light:    #fdecea;
+  --card:         #ffffff;
+  --raised:       #f6f3ee;
+  --sunken:       #ece8e0;
+  --border:       #ddd8ce;
+  --border-s:     #bfb9ad;
+  --text-h:       #161612;
+  --text-b:       #2a2a24;
+  --text-s:       #545048;
+  --text-m:       #857f74;
+  --radius:       16px;
+  --radius-sm:    10px;
+  --radius-pill:  100px;
+  --shadow:       0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:    0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.05);
+  --ease:         cubic-bezier(0.4,0,0.2,1);
+}
+
+.di-wrap .hidden { display: none !important; }
+.di-page { max-width: 900px; margin: 0 auto; padding: 28px 16px 80px; }
+
+/* ── HEADER ── */
+.di-header {
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 26px;
+}
+
+.di-brand { display: flex; align-items: center; gap: 13px; }
+
+.di-brand-mark {
+  width: 42px; height: 42px; background: var(--green);
+  border-radius: 12px; display: grid; place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1), 0 4px 12px rgba(42,122,75,0.5);
+}
+.di-brand-mark svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.di-brand-name { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.4px; line-height: 1.1; }
+.di-brand-name em { color: var(--green-glow); font-style: normal; }
+.di-brand-sub  { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.42); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+.di-back {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  transition: all 0.18s var(--ease);
+}
+.di-back:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.di-back svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── PAGE TITLE ── */
+.di-page-title { margin-bottom: 24px; }
+.di-page-title h2 { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1.15; }
+.di-page-title h2 em { color: var(--green-glow); font-style: normal; }
+.di-page-title p   { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.48); margin-top: 5px; }
+.di-page-title-ur  { font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; color: rgba(255,255,255,0.35); display: block; margin-top: 4px; direction: rtl; }
+
+/* ── OFFLINE BANNER ── */
+.di-offline-banner {
+  display: none; align-items: center; gap: 10px;
+  background: rgba(250,204,21,0.08); border: 1px solid rgba(250,204,21,0.25);
+  border-radius: 8px; padding: 10px 16px; margin-bottom: 16px;
+  font-size: 13px; font-weight: 600; color: rgba(250,204,21,0.85);
+}
+.di-offline-banner.visible { display: flex; }
+
+/* ── SELECTOR CARD ── */
+.di-selector-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.di-card-head {
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.di-card-head-label { font-size: 11px; font-weight: 700; color: var(--text-m); letter-spacing: 0.09em; text-transform: uppercase; }
+.di-card-head-ur    { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--text-m); direction: rtl; }
+.di-step-tag { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--green-light); color: var(--green); border: 1px solid var(--green-mid); }
+
+.di-card-body { padding: 20px; }
+
+/* ── CROP BUTTONS — large, farmer-friendly ── */
+.di-crop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) { .di-crop-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 360px) { .di-crop-grid { grid-template-columns: 1fr; } }
+
+.di-crop-btn {
+  padding: 18px 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--raised);
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.di-crop-btn:hover { border-color: var(--green); background: var(--green-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+.di-crop-btn.active { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 3px rgba(42,122,75,0.15); transform: translateY(-1px); }
+
+.di-crop-emoji { font-size: 32px; line-height: 1; }
+.di-crop-name-en { font-size: 14px; font-weight: 800; color: var(--text-h); text-align: center; line-height: 1.2; }
+.di-crop-name-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 14px; font-weight: 600; color: var(--text-s); direction: rtl; text-align: center; line-height: 1.7; }
+
+/* ── MONTH SELECTOR ── */
+.di-month-section { }
+.di-section-title {
+  font-size: 12px; font-weight: 700; color: var(--text-m);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.di-section-title-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--text-m); direction: rtl; letter-spacing: 0; text-transform: none; }
+
+.di-month-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+@media (max-width: 600px) { .di-month-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 380px) { .di-month-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.di-month-btn {
+  padding: 10px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-s);
+  text-align: center;
+  transition: all 0.15s var(--ease);
+  display: flex; flex-direction: column; gap: 2px; align-items: center;
+}
+.di-month-btn .m-abbr { font-size: 12px; font-weight: 800; }
+.di-month-btn .m-ur   { font-family: 'Noto Nastaliq Urdu', serif; font-size: 10px; font-weight: 500; color: var(--text-m); direction: rtl; }
+.di-month-btn:hover  { border-color: var(--green); color: var(--green-dark); background: var(--green-light); }
+.di-month-btn.active { border-color: var(--green); background: var(--green); color: #fff; }
+.di-month-btn.active .m-ur { color: rgba(255,255,255,0.75); }
+
+/* ── ANALYSE BUTTON ── */
+.di-analyse-btn {
+  width: 100%; padding: 16px;
+  background: var(--green); color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 3px 12px rgba(42,122,75,0.35);
+  margin-top: 20px;
+}
+.di-analyse-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.di-analyse-btn:hover { background: var(--green-dark); box-shadow: 0 5px 18px rgba(42,122,75,0.5); transform: translateY(-1px); }
+.di-analyse-btn:active { transform: translateY(0); }
+.di-analyse-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+.di-analyse-btn .spin-icon { animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESULTS SECTION ── */
+.di-results { display: flex; flex-direction: column; gap: 16px; animation: slideUp 0.35s var(--ease) both; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── CONTEXT CARD (What to Expect) ── */
+.di-context-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden;
+}
+
+.di-context-hero {
+  padding: 20px 22px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+
+.di-context-icon-wrap {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: grid; place-items: center; font-size: 28px;
+  flex-shrink: 0; border: 2px solid var(--border);
+}
+
+.di-context-meta { flex: 1; min-width: 200px; }
+
+.di-context-month-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: var(--green-light); border: 1px solid var(--green-mid);
+  font-size: 12px; font-weight: 700; color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.di-context-title { font-size: 22px; font-weight: 800; color: var(--text-h); letter-spacing: -0.4px; line-height: 1.2; }
+
+.di-alert-strip {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px;
+}
+
+.di-alert-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 700;
+}
+
+.di-alert-pill.high     { background: #fdecea; color: var(--red); border: 1px solid #f0bcb9; }
+.di-alert-pill.moderate { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-mid); }
+.di-alert-pill.low      { background: var(--green-light); color: var(--green); border: 1px solid var(--green-mid); }
+.di-alert-pill.safe     { background: var(--raised); color: var(--text-m); border: 1px solid var(--border); }
+
+.di-context-text-block {
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--raised);
+}
+.di-context-text-en {
+  font-size: 15px; font-weight: 500; color: var(--text-b); line-height: 1.7;
+}
+.di-context-text-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 16px; font-weight: 500; color: var(--text-s);
+  direction: rtl; line-height: 2.1; margin-top: 10px;
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+
+/* ── DISEASE CARDS ── */
+.di-disease-section-head {
+  font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.5);
+  letter-spacing: 0.09em; text-transform: uppercase;
+  margin-bottom: 12px; padding: 0 4px; margin-top: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.di-disease-section-head-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.35); direction: rtl; letter-spacing: 0; text-transform: none; }
+
+.di-disease-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.di-disease-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.di-disease-card:hover { border-color: var(--border-s); box-shadow: var(--shadow-lg); }
+
+.di-disease-card.risk-high     { border-left: 4px solid var(--red); }
+.di-disease-card.risk-moderate { border-left: 4px solid var(--amber); }
+.di-disease-card.risk-low      { border-left: 4px solid var(--green); }
+.di-disease-card.risk-none     { border-left: 4px solid var(--border-s); opacity: 0.75; }
+
+/* Disease card header — always visible */
+.di-disease-head {
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.di-disease-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 18px;
+  flex-shrink: 0;
+}
+
+.di-disease-names { flex: 1; min-width: 140px; }
+.di-disease-name-en { font-size: 16px; font-weight: 800; color: var(--text-h); line-height: 1.2; }
+.di-disease-name-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; font-weight: 600; color: var(--text-m); direction: rtl; line-height: 1.8; margin-top: 2px; }
+
+.di-risk-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 800;
+  letter-spacing: 0.04em; flex-shrink: 0;
+}
+.di-risk-badge.high     { background: #fdecea; color: var(--red); }
+.di-risk-badge.moderate { background: var(--amber-light); color: var(--amber); }
+.di-risk-badge.low      { background: var(--green-light); color: var(--green-dark); }
+.di-risk-badge.none     { background: var(--raised); color: var(--text-m); }
+
+.di-risk-badge-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 10px;
+  color: inherit;
+  direction: rtl;
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* Disease card body — expandable */
+.di-disease-body {
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s var(--ease);
+}
+.di-disease-body.open { max-height: 1000px; }
+
+.di-disease-body-inner { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Symptoms section */
+.di-symptom-block { }
+.di-symptom-label { font-size: 11px; font-weight: 700; color: var(--text-m); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+.di-symptom-label-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--text-m); direction: rtl; letter-spacing: 0; text-transform: none; }
+.di-symptom-text-en { font-size: 14px; font-weight: 500; color: var(--text-b); line-height: 1.65; }
+.di-symptom-text-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; font-weight: 500; color: var(--text-s); direction: rtl; line-height: 2; margin-top: 6px; }
+
+/* Advisory box */
+.di-advisory-box {
+  background: var(--raised); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+}
+.di-advisory-label { font-size: 11px; font-weight: 700; color: var(--green-dark); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 8px; display: flex; gap: 7px; align-items: center; }
+.di-advisory-label-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 12px; font-weight: 500; color: var(--green-dark); direction: rtl; letter-spacing: 0; text-transform: none; }
+.di-advisory-text-en { font-size: 14px; font-weight: 500; color: var(--text-b); line-height: 1.7; }
+.di-advisory-text-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 16px; font-weight: 500; color: var(--text-b); direction: rtl; line-height: 2.1; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+/* Peak months tags */
+.di-peak-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.di-peak-label { font-size: 11px; font-weight: 700; color: var(--text-m); text-transform: uppercase; letter-spacing: 0.07em; flex-shrink: 0; }
+.di-peak-month { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-pill); background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-mid); }
+
+/* Source citation */
+.di-source-cite {
+  font-size: 11px; font-weight: 500; color: var(--text-m);
+  border-top: 1px solid var(--border); padding-top: 10px;
+  display: flex; gap: 6px; align-items: flex-start;
+  font-style: italic;
+}
+.di-source-cite svg { width: 12px; height: 12px; stroke: var(--text-m); fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; margin-top: 2px; }
+
+/* ── RESEARCH TABLE ── */
+.di-research-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+}
+.di-table-wrap { overflow-x: auto; }
+.di-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.di-table thead tr { background: var(--raised); border-bottom: 1.5px solid var(--border); }
+.di-table th {
+  padding: 13px 16px; text-align: left;
+  font-size: 11px; font-weight: 700; color: var(--text-m);
+  letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
+}
+.di-table th:nth-child(1) { min-width: 160px; }
+.di-table th:nth-child(2) { min-width: 100px; }
+.di-table th:nth-child(3) { min-width: 120px; }
+.di-table th:nth-child(4) { min-width: 100px; }
+.di-table th:nth-child(5) { min-width: 140px; }
+.di-table th .th-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 11px; font-weight: 500; color: var(--text-m); direction: rtl; display: block; margin-top: 1px; letter-spacing: 0; text-transform: none; }
+.di-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.14s; }
+.di-table tbody tr:last-child { border-bottom: none; }
+.di-table tbody tr:hover { background: rgba(42,122,75,0.03); }
+.di-table td { padding: 14px 16px; color: var(--text-b); vertical-align: top; }
+.di-table td.name-cell { font-weight: 700; }
+.di-table td.name-cell .td-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; color: var(--text-m); direction: rtl; display: block; margin-top: 2px; font-weight: 500; }
+.di-table td .td-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 11px; color: var(--text-m); direction: rtl; display: block; margin-top: 2px; font-weight: 500; }
+
+/* ── DISCLAIMER ── */
+.di-disclaimer {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm); padding: 14px 18px;
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 15px;
+}
+.di-disclaimer-text { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.46); line-height: 1.7; }
+.di-disclaimer-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.32); direction: rtl; display: block; margin-top: 5px; }
+
+/* ── EMPTY STATE ── */
+.di-empty {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 48px 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.di-empty-icon { width: 56px; height: 56px; background: var(--green-light); border-radius: 16px; display: grid; place-items: center; }
+.di-empty-icon svg { width: 28px; height: 28px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.di-empty-title { font-size: 18px; font-weight: 700; color: var(--text-h); }
+.di-empty-body  { font-size: 14px; font-weight: 500; color: var(--text-s); max-width: 300px; line-height: 1.65; }
+.di-empty-ur    { font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; color: var(--text-m); direction: rtl; max-width: 300px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .di-page-title h2 { font-size: 21px; }
+  .di-context-title { font-size: 18px; }
+  .di-disease-name-en { font-size: 15px; }
+  .di-advisory-text-en { font-size: 13px; }
+}
+</style>
+
+<div class="di-wrap">
+<div class="di-page">
+
+  <!-- ── HEADER ── -->
+  <header class="di-header">
+    <div class="di-brand">
+      <div class="di-brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18"/></svg>
+      </div>
+      <div>
+        <div class="di-brand-name">Sohan<em>-Agri</em></div>
+        <div class="di-brand-sub">Disease Intelligence</div>
+      </div>
+    </div>
+    <a href="{{ url_for('diagnose') }}" class="di-back">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Diagnosis
+    </a>
+  </header>
+
+  <!-- ── PAGE TITLE ── -->
+  <div class="di-page-title">
+    <h2>Crop Disease <em>Intelligence</em></h2>
+    <p>Research-based seasonal disease risk advisory for South Punjab farmers — sourced from AARI Faisalabad and Pest Warning Department Punjab.</p>
+    <span class="di-page-title-ur">جنوبی پنجاب کے کسانوں کے لیے تحقیق پر مبنی موسمی بیماری کا خطرہ — AARI فیصل آباد اور محکمہ زراعت پنجاب</span>
+  </div>
+
+  <!-- ── OFFLINE BANNER ── -->
+  <div class="di-offline-banner" id="offlineBanner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+    Offline mode: showing last available data.
+    <span style="font-family:'Noto Nastaliq Urdu',serif;font-size:13px;direction:rtl;">آف لائن موڈ: آخری دستیاب ڈیٹا دکھایا جا رہا ہے</span>
+  </div>
+
+  <!-- ── SELECTOR CARD ── -->
+  <div class="di-selector-card">
+    <div class="di-card-head">
+      <div>
+        <div class="di-card-head-label">Select Your Crop &amp; Month</div>
+        <div class="di-card-head-ur">فصل اور مہینہ منتخب کریں</div>
+      </div>
+      <span class="di-step-tag">Step 1</span>
+    </div>
+    <div class="di-card-body">
+
+      <!-- Crop Buttons -->
+      <div class="di-section-title">
+        Your Crop
+        <span class="di-section-title-ur">آپ کی فصل</span>
+      </div>
+      <div class="di-crop-grid" id="cropGrid">
+        {% for crop in crops %}
+        <button
+          class="di-crop-btn{% if loop.first %} active{% endif %}"
+          data-crop="{{ crop.id }}"
+          onclick="selectCrop('{{ crop.id }}', this)"
+        >
+          <span class="di-crop-emoji">{{ crop.icon }}</span>
+          <span class="di-crop-name-en">{{ crop.name_en }}</span>
+          <span class="di-crop-name-ur">{{ crop.name_ur }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <!-- Month Selector -->
+      <div class="di-month-section">
+        <div class="di-section-title" style="margin-top:18px;">
+          Month / Season
+          <span class="di-section-title-ur">مہینہ / موسم</span>
+        </div>
+        <div class="di-month-grid" id="monthGrid">
+          {% set month_abbr = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] %}
+          {% set month_ur = ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"] %}
+          {% for i in range(1, 13) %}
+          <button
+            class="di-month-btn{% if i == current_month %} active{% endif %}"
+            data-month="{{ i }}"
+            onclick="selectMonth({{ i }}, this)"
+          >
+            <span class="m-abbr">{{ month_abbr[i-1] }}</span>
+            <span class="m-ur">{{ month_ur[i-1] }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Analyse Button -->
+      <button class="di-analyse-btn" id="analyseBtn" onclick="runAnalysis()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span id="analyseBtnLabel">Show Disease Risk / بیماری کا خطرہ دیکھیں</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="resultsSection" class="hidden">
+
+    <!-- Context / What to Expect Card -->
+    <div class="di-results" id="resultsInner">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- Research Evidence Table -->
+    <div class="di-research-card" id="researchTable" style="margin-top:0;">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="di-disclaimer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div class="di-disclaimer-text">
+        <strong style="color:rgba(255,255,255,0.6);">Research Disclaimer:</strong>
+        This advisory is based on historical disease calendar data from AARI Faisalabad, Pest Warning &amp; Quality Control of Pesticides Punjab, and peer-reviewed research. Risk levels represent seasonal probability based on research conducted in South Punjab — not live outbreak data. Always consult your local Agriculture Extension Officer before applying pesticides.
+        <span class="di-disclaimer-ur">یہ معلومات AARI فیصل آباد اور محکمہ زراعت پنجاب کی تاریخی تحقیق پر مبنی ہیں — یہ براہ راست وبا کا ڈیٹا نہیں ہے۔ کیڑے مار دوا لگانے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── INITIAL EMPTY STATE ── -->
+  <div class="di-empty" id="emptyState">
+    <div class="di-empty-icon">
+      <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.04L5.71 20l1-2.3A4.49 4.49 0 008 17a6 6 0 005.5-3.5A6 6 0 0019 10c0-1.1-.19-2.16-.55-3.13L17 8z"/></svg>
+    </div>
+    <div class="di-empty-title">Ready to Analyse</div>
+    <p class="di-empty-body">Select your crop and month above, then tap "Show Disease Risk" to see research-based seasonal advisories.</p>
+    <p class="di-empty-ur">اوپر اپنی فصل اور مہینہ منتخب کریں، پھر "بیماری کا خطرہ دیکھیں" پر ٹیپ کریں</p>
+  </div>
+
+</div><!-- /di-page -->
+</div><!-- /di-wrap -->
+
+<script>
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let selectedCrop  = "{{ crops[0].id if crops else 'cotton' }}";
+let selectedMonth = {{ current_month }};
+
+// Month name data
+const MONTH_NAMES = {
+  1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",
+  7:"July",8:"August",9:"September",10:"October",11:"November",12:"December"
+};
+const MONTH_UR = {
+  1:"جنوری",2:"فروری",3:"مارچ",4:"اپریل",5:"مئی",6:"جون",
+  7:"جولائی",8:"اگست",9:"ستمبر",10:"اکتوبر",11:"نومبر",12:"دسمبر"
+};
+
+// Disease type → icon map
+const TYPE_ICONS = {
+  "Viral":             "🦠",
+  "Bacterial":         "🔬",
+  "Fungal":            "🍄",
+  "Fungal (secondary)":"🍄",
+  "Oomycete (Water Mould)": "💧",
+  "Nematode":          "🪱",
+};
+
+// IndexedDB cache key
+const CACHE_KEY = "sohan_intelligence_v1";
+
+// Month name mappings for bilingual display
+const MONTH_EN_TO_UR = {
+  "January": "جنوری", "February": "فروری", "March": "مارچ", "April": "اپریل",
+  "May": "مئی", "June": "جون", "July": "جولائی", "August": "اگست",
+  "September": "ستمبر", "October": "اکتوبر", "November": "نومبر", "December": "دسمبر"
+};
+
+// ═══════════════════════════════════════════
+//  SELECTORS
+// ═══════════════════════════════════════════
+window.selectCrop = function(cropId, el) {
+  selectedCrop = cropId;
+  document.querySelectorAll(".di-crop-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+};
+
+window.selectMonth = function(month, el) {
+  selectedMonth = month;
+  document.querySelectorAll(".di-month-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+};
+
+// ═══════════════════════════════════════════
+//  ANALYSE
+// ═══════════════════════════════════════════
+window.runAnalysis = async function() {
+  const btn   = document.getElementById("analyseBtn");
+  const label = document.getElementById("analyseBtnLabel");
+
+  // Loading state
+  btn.disabled = true;
+  label.innerHTML = `<svg class="spin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Analysing...`;
+
+  try {
+    const url  = `/api/disease-insights?crop=${selectedCrop}&month=${selectedMonth}`;
+    let data;
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("API error");
+      data = await res.json();
+      await saveCache(data);
+    } catch (netErr) {
+      console.warn("[Intelligence] Network failed, trying cache");
+      data = await loadCache();
+      if (!data) {
+        throw new Error("offline-no-cache");
+      }
+      document.getElementById("offlineBanner").classList.add("visible");
+    }
+
+    renderResults(data);
+
+  } catch (err) {
+    console.error(err);
+    const message = err.message === "offline-no-cache"
+      ? "No internet connection and no cached data available."
+      : "Please check your connection and try again.";
+
+    document.getElementById("resultsInner").innerHTML = `
+      <div class="di-empty">
+        <div class="di-empty-icon" style="background:#fdecea;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b83228" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="di-empty-title">Could not load data</div>
+        <p class="di-empty-body">${message}</p>
+      </div>`;
+    document.getElementById("resultsSection").classList.remove("hidden");
+    document.getElementById("emptyState").classList.add("hidden");
+  }
+
+  btn.disabled = false;
+  label.textContent = "Show Disease Risk / بیماری کا خطرہ دیکھیں";
+};
+
+// ═══════════════════════════════════════════
+//  RENDER RESULTS
+// ═══════════════════════════════════════════
+function renderResults(data) {
+  document.getElementById("emptyState").classList.add("hidden");
+  document.getElementById("resultsSection").classList.remove("hidden");
+
+  const inner = document.getElementById("resultsInner");
+  inner.innerHTML = buildContextCard(data) + buildDiseaseSection(data);
+
+  buildResearchTable(data);
+
+  // Smooth scroll
+  requestAnimationFrame(() => {
+    document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+// ─── Context / What to Expect Card ───────────────────────────────────
+function buildContextCard(data) {
+  const highCount = data.high_count || 0;
+  const alertCount = data.alert_count || 0;
+
+  let pillsHtml = "";
+  if (highCount > 0) {
+    pillsHtml += `<span class="di-alert-pill high">⚠ ${highCount} High Risk Disease${highCount > 1 ? "s" : ""}</span>`;
+  }
+  if (data.diseases) {
+    const modCount = data.diseases.filter(d => d.risk_month === "moderate").length;
+    if (modCount > 0) pillsHtml += `<span class="di-alert-pill moderate">● ${modCount} Moderate</span>`;
+    const lowCount  = data.diseases.filter(d => d.risk_month === "low").length;
+    if (lowCount > 0)  pillsHtml += `<span class="di-alert-pill low">✓ ${lowCount} Low Risk</span>`;
+    if (alertCount === 0) pillsHtml += `<span class="di-alert-pill safe">✓ Season generally safe</span>`;
+  }
+
+  return `
+  <div class="di-context-card">
+    <div class="di-context-hero">
+      <div class="di-context-icon-wrap" style="background:var(--green-light);border-color:var(--green-mid);">
+        ${data.crop_icon || "🌿"}
+      </div>
+      <div class="di-context-meta">
+        <div class="di-context-month-badge">
+          ${data.month_name} / ${data.month_name_ur}
+          &nbsp;·&nbsp; ${data.crop_name_en} / ${data.crop_name_ur}
+        </div>
+        <div class="di-context-title">What to Expect This Season</div>
+        <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:15px;font-weight:600;color:var(--text-s);direction:rtl;margin-top:4px;">اس موسم میں کیا توقع رکھیں</div>
+        <div class="di-alert-strip" style="margin-top:10px;">${pillsHtml}</div>
+      </div>
+    </div>
+    <div class="di-context-text-block">
+      <div class="di-context-text-en">${data.context_en}</div>
+      <div class="di-context-text-ur">${data.context_ur}</div>
+    </div>
+  </div>`;
+}
+
+// ─── Disease List ─────────────────────────────────────────────────────
+function buildDiseaseSection(data) {
+  if (!data.diseases || data.diseases.length === 0) return "";
+
+  const listHtml = data.diseases.map((d, idx) => buildDiseaseCard(d, idx)).join("");
+
+  return `
+  <div>
+    <div class="di-disease-section-head">
+      Disease Risk Breakdown
+      <span class="di-disease-section-head-ur">بیماریوں کا خطرہ</span>
+    </div>
+    <div class="di-disease-list">${listHtml}</div>
+  </div>`;
+}
+
+function buildDiseaseCard(d, idx) {
+  const icon    = TYPE_ICONS[d.type] || "🔬";
+  const riskCls = d.risk_month || "none";
+
+  const peakTagsHtml = (d.peak_months || []).map(m =>
+    `<span class="di-peak-month">${m}</span>`
+  ).join("");
+
+  return `
+  <div class="di-disease-card risk-${riskCls}" id="dc-${idx}">
+    <div class="di-disease-head" onclick="toggleDiseaseCard(${idx})">
+      <div class="di-disease-icon" style="background:${d.risk_bg || '#f6f3ee'};">
+        ${icon}
+      </div>
+      <div class="di-disease-names">
+        <div class="di-disease-name-en">${d.name_en}</div>
+        <div class="di-disease-name-ur">${d.name_ur}</div>
+      </div>
+      <span class="di-risk-badge ${riskCls}">
+        ${riskCls === 'high' ? '⚠' : riskCls === 'moderate' ? '●' : riskCls === 'low' ? '✓' : '–'}
+        ${d.risk_label_en}
+        <span class="di-risk-badge-ur">${d.risk_label_ur}</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-m)" stroke-width="2.5" stroke-linecap="round" style="flex-shrink:0;transition:transform 0.25s;" id="chevron-${idx}"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="di-disease-body" id="body-${idx}">
+      <div class="di-disease-body-inner">
+
+        <!-- Symptoms -->
+        <div class="di-symptom-block">
+          <div class="di-symptom-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Symptoms
+            <span class="di-symptom-label-ur">علامات</span>
+          </div>
+          <div class="di-symptom-text-en">${d.symptoms_en}</div>
+          <div class="di-symptom-text-ur">${d.symptoms_ur}</div>
+        </div>
+
+        <!-- Advisory -->
+        <div class="di-advisory-box">
+          <div class="di-advisory-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Advisory &amp; Treatment
+            <span class="di-advisory-label-ur">مشورہ اور علاج</span>
+          </div>
+          <div class="di-advisory-text-en">${d.advisory_en}</div>
+          <div class="di-advisory-text-ur">${d.advisory_ur}</div>
+        </div>
+
+        <!-- Peak months -->
+        ${peakTagsHtml ? `
+        <div class="di-peak-row">
+          <span class="di-peak-label">Peak Risk Months:</span>
+          ${peakTagsHtml}
+        </div>` : ""}
+
+        <!-- Source -->
+        <div class="di-source-cite">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          <span><strong>Source:</strong> ${d.source_detail}</span>
+        </div>
+
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── Accordion toggle ─────────────────────────────────────────────────
+window.toggleDiseaseCard = function(idx) {
+  const body    = document.getElementById(`body-${idx}`);
+  const chevron = document.getElementById(`chevron-${idx}`);
+  const isOpen  = body.classList.contains("open");
+
+  // Close all, open clicked
+  document.querySelectorAll(".di-disease-body").forEach(b => b.classList.remove("open"));
+  document.querySelectorAll("[id^='chevron-']").forEach(c => c.style.transform = "");
+
+  if (!isOpen) {
+    body.classList.add("open");
+    chevron.style.transform = "rotate(180deg)";
+  }
+};
+
+// Auto-open first high-risk card
+function autoOpenFirstAlert(data) {
+  if (!data.diseases) return;
+  const firstHigh = data.diseases.findIndex(d => d.risk_month === "high");
+  if (firstHigh >= 0) toggleDiseaseCard(firstHigh);
+  else if (data.diseases.length > 0) toggleDiseaseCard(0);
+}
+
+// ─── Research Table ───────────────────────────────────────────────────
+function buildResearchTable(data) {
+  const el = document.getElementById("researchTable");
+  if (!data.diseases || data.diseases.length === 0) { el.innerHTML = ""; return; }
+
+  const rows = data.diseases.map(d => `
+    <tr>
+      <td class="name-cell">
+        ${d.name_en}
+        <span class="td-ur">${d.name_ur}</span>
+      </td>
+      <td>
+        ${d.type}
+        <span class="td-ur">${d.type_ur || ''}</span>
+      </td>
+      <td>
+        ${(d.peak_months || []).join(", ") || "—"}
+      </td>
+      <td>
+        <span class="di-risk-badge ${d.risk_month}" style="font-size:11px;padding:3px 8px;">${d.risk_label_en}</span>
+        <span class="td-ur">${d.risk_label_ur}</span>
+      </td>
+      <td style="font-size:12px;color:var(--text-s);font-style:italic;">
+        ${d.source}
+        <span class="td-ur">${d.source_ur || ''}</span>
+      </td>
+    </tr>`).join("");
+
+  el.innerHTML = `
+  <div class="di-card-head" style="padding:14px 18px 12px;">
+    <div>
+      <div class="di-card-head-label">Research Evidence Table</div>
+      <div class="di-card-head-ur">تحقیقی ثبوت کا خلاصہ</div>
+    </div>
+  </div>
+  <div class="di-table-wrap">
+    <table class="di-table">
+      <thead>
+        <tr>
+          <th>Disease <span class="th-ur">بیماری</span></th>
+          <th>Type <span class="th-ur">قسم</span></th>
+          <th>Peak Months <span class="th-ur">عروج کے مہینے</span></th>
+          <th>This Month <span class="th-ur">اس مہینے</span></th>
+          <th>Research Source <span class="th-ur">ماخذ</span></th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+//  CACHE (IndexedDB)
+// ═══════════════════════════════════════════
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open("sohan_agri_db", 3);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("intelligence")) {
+        db.createObjectStore("intelligence", { keyPath: "key" });
+      }
+    };
+    req.onsuccess = e => res(e.target.result);
+    req.onerror   = e => rej(e.target.error);
+  });
+}
+
+async function saveCache(data) {
+  try {
+    const db = await openDB();
+    const tx = db.transaction("intelligence", "readwrite");
+    tx.objectStore("intelligence").put({ key: CACHE_KEY, data, saved_at: Date.now() });
+  } catch (e) { console.warn("[Intelligence] Cache write failed", e); }
+}
+
+async function loadCache() {
+  try {
+    const db = await openDB();
+    return new Promise(resolve => {
+      const req = db.transaction("intelligence", "readonly")
+                    .objectStore("intelligence").get(CACHE_KEY);
+      req.onsuccess = e => resolve(e.target.result ? e.target.result.data : null);
+      req.onerror   = () => resolve(null);
+    });
+  } catch (e) { return null; }
+}
+
+// ═══════════════════════════════════════════
+//  AUTO-RUN on load with current month + default crop
+// ═══════════════════════════════════════════
+document.addEventListener("DOMContentLoaded", () => {
+  // Run analysis immediately with defaults
+  runAnalysis();
+});
+</script>
+
+{% endblock %}

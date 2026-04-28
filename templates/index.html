@@ -1,0 +1,587 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="relative overflow-hidden">
+    <style>
+        .home-page {
+            --green: #22c55e;
+            --green-dark: #166534;
+            --green-soft: rgba(34, 197, 94, 0.08);
+            --green-line: rgba(34, 197, 94, 0.22);
+            --card-line: rgba(255, 255, 255, 0.08);
+            --text-soft: rgba(226, 232, 240, 0.72);
+            --text-faint: rgba(226, 232, 240, 0.56);
+        }
+
+        .home-page .lang-panel {
+            display: none;
+        }
+
+        .home-page .lang-panel.active {
+            display: block;
+        }
+
+        .home-page .hero-toggle-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.25rem;
+        }
+
+        .home-page .hero-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.35rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+        }
+
+        .home-page .hero-toggle button {
+            border: 0;
+            background: transparent;
+            color: #b8c1cc;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 0.82rem 1.18rem;
+            border-radius: 999px;
+            transition: all 0.22s ease;
+            line-height: 1;
+        }
+
+        .home-page .hero-toggle button.active {
+            background: #22c55e;
+            color: white;
+            box-shadow: 0 12px 28px rgba(34, 197, 94, 0.22);
+        }
+
+        .home-page .hero-toggle .btn-ur {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            padding-top: 0.7rem;
+            padding-bottom: 0.78rem;
+        }
+
+        .home-page .hero-title {
+            letter-spacing: -0.05em;
+            line-height: 0.95;
+        }
+
+        .home-page .section-title {
+            letter-spacing: -0.04em;
+        }
+
+        .home-page .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .home-page .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(34, 197, 94, 0.34);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .home-page .feature-icon {
+            box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.08), 0 0 22px rgba(34, 197, 94, 0.12);
+        }
+
+        .home-page .support-shell {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(34, 197, 94, 0.12);
+        }
+
+        .home-page .quote-box {
+            background: rgba(34, 197, 94, 0.05);
+            border-left: 4px solid #16a34a;
+        }
+
+        .home-page [data-home-lang="ur"] {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .home-page [data-home-lang="ur"] *:not(.hero-toggle):not(.hero-toggle button):not(.hero-toggle .btn-ur) {
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        /* HERO — Urdu should feel same quality as English */
+        .home-page [data-home-lang="ur"] .hero-center {
+            max-width: 980px;
+            margin-inline: auto;
+            text-align: center;
+        }
+
+        .home-page [data-home-lang="ur"] .hero-title {
+            font-size: clamp(2.4rem, 4.6vw, 4.9rem);
+            line-height: 1.38;
+            letter-spacing: 0;
+            font-weight: 400;
+            max-width: min(94%, 14ch);
+            margin-inline: auto;
+            text-wrap: balance;
+        }
+
+        .home-page [data-home-lang="ur"] .hero-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.18rem);
+            line-height: 2;
+            max-width: 46rem;
+            margin-inline: auto;
+            text-align: center;
+            color: #c0c9d4;
+            text-wrap: pretty;
+        }
+
+        .home-page [data-home-lang="ur"] .hero-actions {
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        .home-page [data-home-lang="ur"] .hero-actions a {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* BELOW HERO — add a bit of word spacing only */
+        .home-page [data-home-lang="ur"] .section-title {
+            font-size: clamp(2rem, 3vw, 3rem);
+            letter-spacing: 0;
+            font-weight: 700;
+            line-height: 1.9;
+            word-spacing: 0.08em;
+        }
+
+        .home-page [data-home-lang="ur"] .feature-card {
+            text-align: right;
+        }
+
+        .home-page [data-home-lang="ur"] .feature-icon {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .home-page [data-home-lang="ur"] .feature-card h3 {
+            font-size: 1.35rem;
+            line-height: 1.9;
+            font-weight: 700;
+            word-spacing: 0.08em;
+        }
+
+        .home-page [data-home-lang="ur"] .feature-card p {
+            font-size: 0.98rem;
+            line-height: 2.02;
+            color: #b9c2cc;
+            word-spacing: 0.1em;
+        }
+
+        .home-page [data-home-lang="ur"] .support-item {
+    direction: rtl;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: right;
+    gap: 0.9rem;
+}
+
+.home-page [data-home-lang="ur"] .support-item > .text-green-500 {
+    order: 0;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.home-page [data-home-lang="ur"] .support-item > div:last-child {
+    order: 1;
+    flex: 1;
+}
+
+        .home-page [data-home-lang="ur"] .support-item h4 {
+            font-size: 1.18rem;
+            line-height: 1.9;
+            font-weight: 700;
+            word-spacing: 0.08em;
+        }
+
+        .home-page [data-home-lang="ur"] .support-item p {
+            font-size: 0.98rem;
+            line-height: 2.02;
+            color: #b9c2cc;
+            word-spacing: 0.1em;
+        }
+
+        .home-page [data-home-lang="ur"] .why-block {
+            text-align: right;
+        }
+
+        .home-page [data-home-lang="ur"] .why-block p {
+            font-size: 1rem;
+            line-height: 2.08;
+            color: #c0c9d4;
+            word-spacing: 0.1em;
+        }
+
+        .home-page [data-home-lang="ur"] .quote-box {
+            border-left: 0;
+            border-right: 4px solid #16a34a;
+            border-radius: 1.25rem 0 0 1.25rem;
+            text-align: right;
+        }
+
+        .home-page [data-home-lang="ur"] .quote-box p {
+            line-height: 2.08;
+            font-size: 1.05rem;
+            word-spacing: 0.08em;
+        }
+
+        .home-page .muted {
+            color: var(--text-soft);
+        }
+
+        @media (max-width: 768px) {
+            .home-page .hero-title {
+                font-size: 2.9rem !important;
+                line-height: 1.02 !important;
+            }
+
+            .home-page [data-home-lang="ur"] .hero-title {
+                font-size: 2.75rem !important;
+                line-height: 1.68 !important;
+                max-width: 100%;
+            }
+
+            .home-page [data-home-lang="ur"] .hero-subtitle {
+                max-width: 100%;
+                font-size: 1rem;
+                line-height: 2;
+            }
+
+            .home-page [data-home-lang="ur"] .hero-actions {
+                width: 100%;
+                justify-content: center;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .home-page [data-home-lang="ur"] .hero-actions a {
+                width: min(100%, 320px);
+                text-align: center;
+            }
+
+            .home-page .hero-toggle-wrap {
+                margin-bottom: 1.4rem;
+            }
+
+            .home-page [data-home-lang="ur"] .feature-card,
+            .home-page [data-home-lang="ur"] .why-block,
+            .home-page [data-home-lang="ur"] .support-shell {
+                text-align: right;
+            }
+        }
+    </style>
+
+    <div class="home-page relative z-10">
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-green-500/10 blur-[150px] rounded-full">
+        </div>
+
+        <div id="langPanelEn" class="lang-panel active" data-home-lang="en">
+            <section class="relative pb-24 pt-10 px-6 overflow-hidden text-center">
+                <div class="relative z-10">
+                    <div class="hero-toggle-wrap">
+                        <div class="hero-toggle" role="tablist" aria-label="Homepage language toggle">
+                            <button id="toggleEn" type="button" class="active"
+                                onclick="switchHomeLang('en')">English</button>
+                            <button id="toggleUr" type="button" class="btn-ur"
+                                onclick="switchHomeLang('ur')">اردو</button>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title text-5xl md:text-7xl font-black mb-8 text-white">
+                        Empowering <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Farmers</span><br>
+                        with Precision AI
+                    </h1>
+
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                        Sohan-Agri is a hyper-local decision support system designed for South Punjab. We bridge the gap
+                        between complex data and simple, actionable agricultural advice.
+                    </p>
+
+                    <div class="hero-actions flex flex-wrap justify-center gap-6">
+                        <a href="/diagnose"
+                            class="group relative px-10 py-5 bg-green-600 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                            <span class="relative z-10">Start Diagnosis</span>
+                            <div
+                                class="absolute inset-0 rounded-2xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </a>
+                        <a href="#features"
+                            class="px-10 py-5 glass rounded-2xl font-bold border border-green-500/20 hover:bg-green-500/10 transition-all">
+                            Explore Features
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="py-20">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-4xl font-black mb-4 text-white uppercase tracking-tight">Our Features
+                    </h2>
+                    <div class="w-24 h-1.5 bg-green-500 mx-auto rounded-full shadow-[0_0_10px_#22c55e]"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            📸</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Instant AI Diagnosis</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Accurate disease detection for Cotton, Mango,
+                            Corn, and Potato using image-based diagnosis.</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            🔊</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Urdu Voice Guidance</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Diagnosis results and treatment steps explained
+                            in Urdu to improve real-world accessibility.</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            📊</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Mandi Live</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Live market-rate visibility for South Punjab so
+                            farmers can make more informed selling decisions.</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            🗺️</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Advisory Dashboard</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Research-based seasonal alerts and expert
+                            advisory insights tailored to regional farming conditions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="support-shell p-1 rounded-[3rem] overflow-hidden">
+                    <div class="bg-green-500/10 rounded-[2.9rem] p-8 h-full">
+                        <h2 class="text-3xl font-black mb-6 text-green-500">Who We Support</h2>
+                        <div class="space-y-6">
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Small-Scale Farmers</h4>
+                                    <p class="text-sm text-gray-400">Research-backed seasonal risk alerts and accessible
+                                        market information for rural growers in South Punjab.</p>
+                                </div>
+                            </div>
+
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Pesticide Dealers</h4>
+                                    <p class="text-sm text-gray-400">Precise dosage support and validated diagnosis to
+                                        improve advice quality and reduce chemical misuse.</p>
+                                </div>
+                            </div>
+
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Agriculture Specialists & Departments</h4>
+                                    <p class="text-sm text-gray-400">A cleaner way to communicate field intelligence,
+                                        crop health trends, and treatment guidance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-block text-left">
+                    <h2 class="section-title text-4xl font-black mb-6 leading-tight text-white">
+                        Why
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Sohan-Agri?</span>
+                    </h2>
+
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        South Punjab contributes heavily to Pakistan’s agricultural economy, especially through Cotton
+                        and Mango. Sohan-Agri is built to reduce preventable losses by putting practical expert support
+                        in every farmer’s pocket.
+                    </p>
+
+                    <div class="quote-box p-6 rounded-r-2xl">
+                        <p class="italic text-gray-300 font-medium text-lg">
+                            “Bridging the technology gap for the soil of South Punjab.”
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="langPanelUr" class="lang-panel" data-home-lang="ur">
+            <section class="relative pb-24 pt-10 px-6 overflow-hidden">
+                <div class="relative z-10 hero-center">
+                    <div class="hero-toggle-wrap">
+                        <div class="hero-toggle" role="tablist" aria-label="Homepage language toggle">
+                            <button id="toggleEnUr" type="button" onclick="switchHomeLang('en')">English</button>
+                            <button id="toggleUrUr" type="button" class="btn-ur active"
+                                onclick="switchHomeLang('ur')">اردو</button>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title text-white mb-8">
+                        کسانوں کو<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">درست
+                            زرعی رہنمائی</span><br>
+                        اور اے آئی مدد کے ساتھ بااختیار بنانا
+                    </h1>
+
+                    <p class="hero-subtitle mb-12">
+                        سوہن ایگری جنوبی پنجاب کے لیے تیار کیا گیا ایک مقامی فیصلہ ساز نظام ہے جو پیچیدہ زرعی معلومات کو
+                        سادہ، قابلِ عمل اور کسان دوست مشوروں میں بدلتا ہے۔
+                    </p>
+
+                    <div class="hero-actions flex flex-wrap gap-6">
+                        <a href="/diagnose"
+                            class="group relative px-10 py-5 bg-green-600 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                            <span class="relative z-10">تشخیص شروع کریں</span>
+                            <div
+                                class="absolute inset-0 rounded-2xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </a>
+                        <a href="#features-ur"
+                            class="px-10 py-5 glass rounded-2xl font-bold border border-green-500/20 hover:bg-green-500/10 transition-all">
+                            خصوصیات دیکھیں
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features-ur" class="py-20">
+                <div class="text-center mb-16">
+                    <h2 class="section-title mb-4 text-white">ہماری خصوصیات</h2>
+                    <div class="w-24 h-1.5 bg-green-500 mx-auto rounded-full shadow-[0_0_10px_#22c55e]"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            📸</div>
+                        <h3 class="mb-3 text-white">فوری اے آئی تشخیص</h3>
+                        <p>کپاس، آم، مکئی اور آلو کی بیماریوں کی تصویری شناخت کے ذریعے فوری رہنمائی۔</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            🔊</div>
+                        <h3 class="mb-3 text-white">اردو صوتی رہنمائی</h3>
+                        <p>تشخیص اور علاج کی ہدایات اردو میں تاکہ نظام زیادہ مؤثر اور قابلِ استعمال بن سکے۔</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            📊</div>
+                        <h3 class="mb-3 text-white">منڈی لائیو</h3>
+                        <p>جنوبی پنجاب کے منڈی ریٹس تک رسائی تاکہ کسان بہتر قیمت پر بہتر فیصلہ کر سکیں۔</p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-[2rem]">
+                        <div
+                            class="feature-icon w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                            🗺️</div>
+                        <h3 class="mb-3 text-white">زرعی ایڈوائزری ڈیش بورڈ</h3>
+                        <p>موسمی خطرات، تحقیقی مشورے اور علاقائی زرعی معلومات ایک جگہ۔</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="why-block md:order-2">
+                    <h2 class="section-title mb-6 text-white">
+                        کیوں
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">سوہن
+                            ایگری؟</span>
+                    </h2>
+
+                    <p class="mb-8">
+                        جنوبی پنجاب پاکستان کی زرعی معیشت میں نمایاں کردار ادا کرتا ہے، خاص طور پر کپاس اور آم کی
+                        پیداوار میں۔ سوہن ایگری اس لیے بنایا گیا ہے تاکہ قابلِ بچاؤ نقصانات کو کم کیا جا سکے اور کسانوں
+                        تک بروقت رہنمائی پہنچائی جا سکے۔
+                    </p>
+
+                    <div class="quote-box p-6">
+                        <p class="italic text-gray-300 font-medium">
+                            “جنوبی پنجاب کی مٹی کے لیے ٹیکنالوجی اور رہنمائی کے درمیان فاصلے کو کم کرنا۔”
+                        </p>
+                    </div>
+                </div>
+
+                <div class="support-shell p-1 rounded-[3rem] overflow-hidden md:order-1">
+                    <div class="bg-green-500/10 rounded-[2.9rem] p-8 h-full">
+                        <h2 class="text-3xl mb-6 text-green-500">ہم کن کے لیے ہیں</h2>
+
+                        <div class="space-y-6">
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="text-white">چھوٹے کاشتکار</h4>
+                                    <p>دیہی کسانوں کے لیے موسمی خطرات، مارکیٹ معلومات اور بیماری سے متعلق قابلِ اعتماد
+                                        رہنمائی۔</p>
+                                </div>
+                            </div>
+
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="text-white">زرعی ادویات کے ڈیلرز</h4>
+                                    <p>درست خوراک، بیماری کی تصدیق اور بہتر سفارشات کے ذریعے زیادہ ذمہ دارانہ مشورے۔</p>
+                                </div>
+                            </div>
+
+                            <div class="support-item flex gap-4">
+                                <div class="text-green-500 mt-1 font-bold">✓</div>
+                                <div>
+                                    <h4 class="text-white">زرعی ماہرین اور محکمے</h4>
+                                    <p>علاقائی فصلی صورتحال، علاج اور موسمی خطرات کی معلومات منظم انداز میں فراہم کرنے
+                                        کے لیے۔</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+    function switchHomeLang(lang) {
+        const enPanel = document.getElementById('langPanelEn');
+        const urPanel = document.getElementById('langPanelUr');
+
+        enPanel.classList.toggle('active', lang === 'en');
+        urPanel.classList.toggle('active', lang === 'ur');
+    }
+
+    switchHomeLang('{{ "ur" if session.get("locale") == "ur" else "en" }}');
+</script>
+</section>
+{% endblock %}

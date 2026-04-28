@@ -1,0 +1,57 @@
+{
+  "name": "Sohan-Agri — Smart Farming Assistant",
+  "short_name": "SohanAgri",
+  "description": "AI-powered crop disease diagnosis, mandi prices, and pesticide calculator for South Punjab farmers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e2318",
+  "theme_color": "#2a7a4b",
+  "orientation": "portrait-primary",
+  "lang": "ur",
+  "dir": "ltr",
+  "categories": ["agriculture", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Diagnose Crop",
+      "short_name": "Diagnose",
+      "description": "Take a photo and diagnose your crop disease",
+      "url": "/diagnose",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Mandi Rates",
+      "short_name": "Mandi",
+      "description": "Check today's wholesale prices",
+      "url": "/mandi",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pesticide Calculator",
+      "short_name": "Calculator",
+      "description": "Calculate exact pesticide dose for your field",
+      "url": "/calculator",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Disease Intelligence",
+      "short_name": "Intelligence",
+      "description": "Research-based seasonal disease risk advisory",
+      "url": "/intelligence",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

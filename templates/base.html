@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('locale', 'en') }}" dir="{{ 'rtl' if session.get('locale') == 'ur' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohan-Agri | SaaS Decision Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="../manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .urdu-font {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.35;
+        }
+
+        .eng-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(at 0% 0%, hsla(158, 64%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(220, 39%, 10%, 1) 0, transparent 50%),
+                #020617;
+            color: #e2e8f0;
+        }
+
+        #mobileMenu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0;
+            color: #cbd5e1;
+            transition: color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: #4ade80;
+        }
+
+        .nav-link.active {
+            color: #22c55e;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.28rem;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(34,197,94,0.1), #22c55e, rgba(34,197,94,0.1));
+        }
+
+        .nav-dual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.14rem;
+    text-align: center;
+    line-height: 1.35;
+}
+
+        .nav-dual-en {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-dual-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 0.8rem;
+    line-height: 1.72;
+    color: #9ca3af;
+    transition: color 0.2s ease;
+}
+
+        .nav-link:hover .nav-dual-ur,
+        .nav-link.active .nav-dual-ur {
+            color: inherit;
+        }
+
+        .desktop-nav {
+            border-left: 1px solid rgba(255,255,255,0.06);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            text-decoration: none;
+        }
+
+        .mobile-nav-dual {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    line-height: 1.18;
+}
+
+        .mobile-nav-en {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .mobile-nav-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: #9ca3af;
+}
+
+        .mobile-arrow {
+            color: #22c55e;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .footer-link {
+            color: #9ca3af;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #4ade80;
+        }
+
+        @media (max-width: 1100px) {
+            .nav-dual-en {
+                font-size: 0.79rem;
+            }
+
+            .nav-dual-ur {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="{{ 'urdu-font' if session.get('locale') == 'ur' else 'eng-font' }} min-h-screen">
+
+    {% set current_path = request.path %}
+
+    <nav class="relative z-40 mx-auto max-w-7xl px-4 pt-4 md:px-6 md:pt-6">
+        <div class="glass flex items-center justify-between rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-2xl">
+            <a href="/" class="flex items-center gap-3 group shrink-0">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute inset-0 bg-green-500 blur-lg opacity-20 group-hover:opacity-40 transition-opacity"></div>
+
+                    <svg class="w-8 h-8 md:w-10 md:h-10 relative z-10" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                        <path d="M50 15C50 15 20 40 20 65C20 80 33.4315 90 50 90C66.5685 90 80 80 80 65C80 40 50 15 50 15Z" fill="url(#leafGradient)" />
+                        <path d="M50 20V85M50 40L35 30M50 55L70 45M50 70L40 65" stroke="white" stroke-width="2.5" stroke-linecap="round" class="opacity-80"></path>
+                        <defs>
+                            <linearGradient id="leafGradient" x1="50" y1="15" x2="50" y2="90" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#22c55e"></stop>
+                                <stop offset="1" stop-color="#166534"></stop>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col leading-tight">
+                    <span class="text-lg md:text-2xl font-black tracking-tighter text-white">
+                        SOHAN<span class="text-green-500">AGRI</span>
+                    </span>
+                    <span class="text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold hidden sm:block">
+                        {{ _('Decision Support') }}
+                    </span>
+                </div>
+            </a>
+
+            <div class="desktop-nav hidden md:flex items-center gap-7 lg:gap-8 mx-6 flex-1 justify-center">
+                <a href="/diagnose" class="nav-link {% if current_path == '/diagnose' %}active{% endif %}">
+                    <span class="nav-dual">
+                        <span class="nav-dual-en">Diagnosis</span>
+                        <span class="nav-dual-ur">تشخیص</span>
+                    </span>
+                </a>
+
+                <a href="/calculator" class="nav-link {% if current_path == '/calculator' %}active{% endif %}">
+                    <span class="nav-dual">
+                        <span class="nav-dual-en">Calculator</span>
+                        <span class="nav-dual-ur">کیلکولیٹر</span>
+                    </span>
+                </a>
+
+                <a href="/mandi" class="nav-link {% if current_path == '/mandi' %}active{% endif %}">
+                    <span class="nav-dual">
+                        <span class="nav-dual-en">Mandi Live</span>
+                        <span class="nav-dual-ur">منڈی لائیو</span>
+                    </span>
+                </a>
+
+                <a href="/intelligence" class="nav-link {% if current_path == '/intelligence' %}active{% endif %}">
+                    <span class="nav-dual">
+                        <span class="nav-dual-en">Advisory Dashboard</span>
+                        <span class="nav-dual-ur">ایڈوائزری ڈیش بورڈ</span>
+                    </span>
+                </a>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden p-2.5 glass rounded-xl text-green-500" aria-label="Open menu">
+                <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 z-[60] w-72 glass translate-x-full md:hidden flex flex-col p-6 shadow-2xl">
+        <button onclick="toggleMenu()" class="self-end mb-8 text-gray-400" aria-label="Close menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <div class="flex flex-col gap-5">
+            <a href="/diagnose" class="mobile-nav-link" onclick="toggleMenu()">
+                <span class="mobile-nav-dual">
+                    <span class="mobile-nav-en">Diagnosis</span>
+                    <span class="mobile-nav-ur">تشخیص</span>
+                </span>
+                <span class="mobile-arrow">↗</span>
+            </a>
+
+            <a href="/calculator" class="mobile-nav-link" onclick="toggleMenu()">
+                <span class="mobile-nav-dual">
+                    <span class="mobile-nav-en">Calculator</span>
+                    <span class="mobile-nav-ur">کیلکولیٹر</span>
+                </span>
+                <span class="mobile-arrow">↗</span>
+            </a>
+
+            <a href="/mandi" class="mobile-nav-link" onclick="toggleMenu()">
+                <span class="mobile-nav-dual">
+                    <span class="mobile-nav-en">Mandi Live</span>
+                    <span class="mobile-nav-ur">منڈی لائیو</span>
+                </span>
+                <span class="mobile-arrow">↗</span>
+            </a>
+
+            <a href="/intelligence" class="mobile-nav-link" onclick="toggleMenu()">
+                <span class="mobile-nav-dual">
+                    <span class="mobile-nav-en">Advisory Dashboard</span>
+                    <span class="mobile-nav-ur">ایڈوائزری ڈیش بورڈ</span>
+                </span>
+                <span class="mobile-arrow">↗</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="menuOverlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[55] hidden md:hidden"></div>
+
+    <main class="mx-auto max-w-7xl p-4 md:p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('menuOverlay');
+            const isHidden = menu.classList.contains('translate-x-full');
+
+            if (isHidden) {
+                menu.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                menu.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+
+    <footer class="site-footer mt-20 pt-16 pb-8 border-t border-white/10 glass mx-auto max-w-7xl rounded-t-[3rem] px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-xl font-black">SOHAN<span class="text-green-500">AGRI</span></span>
+                </div>
+                <p class="text-sm text-gray-400">{{ _('A research-grade AI solution for sustainable agriculture in South Punjab.') }}</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4 text-green-500 uppercase tracking-widest text-xs">{{ _('Quick Links') }}</h4>
+                <ul class="text-sm text-gray-400 space-y-3">
+                    <li><a href="/diagnose" class="footer-link">{{ _('Diagnosis') }}</a></li>
+                    <li><a href="/calculator" class="footer-link">{{ _('Calculator') }}</a></li>
+                    <li><a href="/mandi" class="footer-link">{{ _('Mandi Live') }}</a></li>
+                    <li><a href="/intelligence" class="footer-link">{{ _('Advisory Dashboard') }}</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4 text-green-500 uppercase tracking-widest text-xs">{{ _('Contact') }}</h4>
+                <p class="text-sm text-gray-400 flex items-center gap-2 mb-2">📍 {{ _('South Punjab, Pakistan') }}</p>
+                <p class="text-sm text-gray-400">📧 info@sohanagri.pk</p>
+            </div>
+        </div>
+
+        <div class="text-center text-xs text-gray-500 border-t border-white/5 pt-8">
+            &copy; 2026 Sohan-Agri. {{ _('Final Year Project - Department of Computer Science & Information Technology.') }}
+        </div>
+    </footer>
+</body>
+</html>
