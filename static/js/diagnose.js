@@ -52,9 +52,9 @@ let currentImageSource = null; // 'camera' or 'upload'
 let isDiagnosing = false;
 
 const VALIDATION_CONFIG = {
-    referenceThreshold: 0.68,
-    referenceMinMargin: 0.08,
-    referenceTopK: 5,
+    referenceThreshold: 0.50, //was 0.68
+    referenceMinMargin: 0.04, //was 0.08
+    referenceTopK: 3, //was 5
     minImageWidth: 128,
     minImageHeight: 128,
     defaultErrorMessage: 'This does not appear to be a supported crop leaf. Please upload a clear image of Corn, Cotton, Mango, or Potato leaf.\nیہ کسی سپورٹ شدہ فصل کے پتے جیسا نہیں لگتا۔ براہِ کرم مکئی، کپاس، آم یا آلو کے پتے کی واضح تصویر اپ لوڈ کریں۔'

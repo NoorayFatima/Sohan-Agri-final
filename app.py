@@ -110,12 +110,10 @@ import os
 import json
 import hashlib
 from datetime import datetime
-from geo_map import geo_map_bp
 from intelligence import intelligence_bp
 
 
 app = Flask(__name__)
-app.register_blueprint(geo_map_bp)
 app.register_blueprint(intelligence_bp)
 app.secret_key = "sohan_agri_secure_key_2026"
 
