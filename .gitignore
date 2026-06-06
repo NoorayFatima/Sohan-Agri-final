@@ -1,5 +1,7 @@
 venv/
 old-venv/
+*.pyc
+__pycache__/
 
 # Large model files
 models/*.keras
