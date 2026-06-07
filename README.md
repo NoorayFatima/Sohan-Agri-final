@@ -32,7 +32,7 @@ The homepage introduces farmers to SohanAgri's capabilities with a clean, intuit
 - Overview of key functionalities
 - Responsive design optimized for mobile devices
 
-![Homepage](screenshots/01-homepage.png)
+![Homepage](screenshots/homepage.png)
 
 ### Disease Diagnosis Module
 *AI-powered crop disease identification interface*
@@ -44,7 +44,7 @@ The diagnosis page provides a user-friendly workflow for farmers to:
 - View real-time results with confidence scores
 - Listen to treatment recommendations in Urdu
 
-![Disease Diagnosis](screenshots/02-diagnosis.png)
+![Disease Diagnosis](screenshots/diagnose.png)
 
 ### Pesticide Calculator
 *Precision dosage calculation tool for safe pesticide application*
@@ -56,7 +56,7 @@ The calculator module enables farmers to:
 - Calculate exact pesticide dosage
 - Get safety recommendations and application guidelines
 
-![Pesticide Calculator](screenshots/03-calculator.png)
+![Pesticide Calculator](screenshots/calculator.png)
 
 ### Mandi Live (Market Prices)
 *Real-time agricultural commodity pricing system*
@@ -68,7 +68,7 @@ Mandi Live provides comprehensive market intelligence:
 - Historical price trends
 - User-friendly visualization of market data
 
-![Mandi Live Rates](screenshots/04-mandi-live.png)
+![Mandi Live Rates](screenshots/mandi-live.png)
 
 ### Advisory Intelligence Dashboard
 *Seasonal disease risk assessment and expert guidance*
@@ -80,7 +80,7 @@ The intelligence dashboard delivers:
 - Multi-language support for recommendations
 - Proactive disease prevention strategies
 
-![Intelligence Dashboard](screenshots/05-intelligence.png)
+![Intelligence Dashboard](screenshots/advisory-dashboard.png)
 
 ---
 
