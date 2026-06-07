@@ -8,6 +8,8 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Framework-Flask-lightgrey)](https://flask.palletsprojects.com/)
+[![Deep Learning](https://img.shields.io/badge/DL-Deep%20Learning-red)](https://www.tensorflow.org/)
+[![CNN](https://img.shields.io/badge/Architecture-CNN-blueviolet)](https://en.wikipedia.org/wiki/Convolutional_neural_network)
 [![TensorFlow](https://img.shields.io/badge/ML-TensorFlow%2FKeras-orange)](https://www.tensorflow.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
