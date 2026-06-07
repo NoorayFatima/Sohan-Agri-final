@@ -21,6 +21,69 @@ SohanAgri is a comprehensive web-based agricultural intelligence platform design
 
 ---
 
+## Screenshots
+
+### Home Page
+*Landing page showcasing the system's core features and value proposition*
+
+The homepage introduces farmers to SohanAgri's capabilities with a clean, intuitive interface featuring:
+- Bilingual support (English/Urdu)
+- Quick access buttons to all major features
+- Overview of key functionalities
+- Responsive design optimized for mobile devices
+
+![Homepage](screenshots/01-homepage.png)
+
+### Disease Diagnosis Module
+*AI-powered crop disease identification interface*
+
+The diagnosis page provides a user-friendly workflow for farmers to:
+- Capture leaf images using the device camera
+- Upload photos from gallery
+- Select crop type for accurate diagnosis
+- View real-time results with confidence scores
+- Listen to treatment recommendations in Urdu
+
+![Disease Diagnosis](screenshots/02-diagnosis.png)
+
+### Pesticide Calculator
+*Precision dosage calculation tool for safe pesticide application*
+
+The calculator module enables farmers to:
+- Select crop and disease type
+- Input field dimensions (in Acres or Marla)
+- Specify infection severity level
+- Calculate exact pesticide dosage
+- Get safety recommendations and application guidelines
+
+![Pesticide Calculator](screenshots/03-calculator.png)
+
+### Mandi Live (Market Prices)
+*Real-time agricultural commodity pricing system*
+
+Mandi Live provides comprehensive market intelligence:
+- Current wholesale rates for major crops
+- Live price updates from South Punjab markets
+- Market comparison across regions
+- Historical price trends
+- User-friendly visualization of market data
+
+![Mandi Live Rates](screenshots/04-mandi-live.png)
+
+### Advisory Intelligence Dashboard
+*Seasonal disease risk assessment and expert guidance*
+
+The intelligence dashboard delivers:
+- Month-by-month crop health advisory
+- Disease risk level indicators (High/Moderate/Low/Safe)
+- Research-backed seasonal insights
+- Multi-language support for recommendations
+- Proactive disease prevention strategies
+
+![Intelligence Dashboard](screenshots/05-intelligence.png)
+
+---
+
 ## 1. Introduction
 
 ### 1.1 Problem Statement
