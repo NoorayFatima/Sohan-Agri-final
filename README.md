@@ -149,7 +149,6 @@ SohanAgri addresses these challenges by providing:
 **Supported Languages:**
 - English (English)
 - Urdu (اردو)
-- Punjabi (پنجابی)
 
 **Implementation:**
 - Session-based language selection
@@ -244,7 +243,7 @@ Models are evaluated on:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/SohanAgri.git
+git clone https://github.com/NoorayFatima/SohanAgri.git
 cd SohanAgri
 
 # Create and activate virtual environment
@@ -492,17 +491,7 @@ def generate_audio(text, language_code='en'):
 
 ---
 
-## 11. Limitations and Future Work
-
-### 11.1 Current Limitations
-
-1. **Image Quality Dependency:** Requires clear, well-lit leaf photographs
-2. **Limited Disease Coverage:** Focuses on major diseases for selected crops
-3. **Offline Functionality:** Limited offline capability without pre-cached data
-4. **Geographic Scope:** Market data primarily covers South Punjab region
-5. **Language Support:** Expansion to additional regional languages needed
-
-### 11.2 Future Enhancements
+## 11. Future Enhancements
 
 1. **Mobile Application:** Develop native iOS/Android apps
 2. **Enhanced Disease Database:** Expand to additional crops and disease types
@@ -620,27 +609,15 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 
 ---
 
-## 18. Acknowledgments
+## 18. Contact and Support
 
-Special thanks to:
-- Faculty supervisors and advisors
-- Farmers from South Punjab for field testing and feedback
-- Open-source community and contributors
-- Agricultural domain experts for validation
-
----
-
-## 19. Contact and Support
-
-**Project Lead:** [Your Name]  
-**Institution:** [Your University/Organization]  
-**Email:** [Your Email]  
-**Project Repository:** [GitHub URL]
+**Project Members:** Duaa Gul and Noor Fatima 
+**Institution:** The Women University, Multan  
+**Email:** nf569100@gmail.com 
 
 For issues, questions, or suggestions, please:
 - Open an issue on GitHub
 - Contact the project team directly
-- Refer to the [FAQ](FAQ.md) section
 
 ---
 
